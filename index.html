@@ -2,35 +2,37 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuadre Total</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-title" content="Cuadre Total">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="Cuadre Total">
+
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <script src="config.js"></script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{background:#faf8f6;color:#1f1b1c;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
-html.dark body{background:#131011;color:#ece4e7}
-.font-serif{font-family:"Playfair Display",Georgia,serif}
-h2.font-semibold{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:.01em;font-size:1.1rem}
+body{background:#f1f5f9;color:#0f172a;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html.dark body{background:#0b1220;color:#e2e8f0}
+.font-serif{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.015em}
+h2.font-semibold{font-family:Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.005em;font-size:1rem;margin-bottom:.5rem}
 button,select,input{-webkit-tap-highlight-color:transparent}
-button:focus-visible{outline:2px solid #b4416a;outline-offset:2px}
-::selection{background:#edc3d1}
+button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+::selection{background:#bfdbfe}
 input,select,textarea{font-family:inherit}
-</style></head>
+main>div>*+*{margin-top:.75rem}
+</style><style>main button,main select,main input:not([type=checkbox]):not([type=radio]):not([type=file]){min-height:44px}main .text-xs{font-size:13.5px!important;line-height:1.35!important}main .text-sm{font-size:15px!important}nav button{min-height:58px}details>summary{min-height:44px;display:flex;align-items:center}</style></head>
 <body><div id="root"></div>
 <script>
 tailwind.config={darkMode:'class',theme:{extend:{colors:{
- indigo:{50:'#fbf1f4',100:'#f6e0e7',200:'#edc3d1',300:'#e09bb2',400:'#cf6a8b',500:'#b4416a',600:'#8a2f4f',700:'#6d2340',800:'#561c33',900:'#3f1426'},
- slate:{50:'#faf8f6',100:'#f3eeeb',200:'#e8e1dd',300:'#d6ccc7',400:'#a89d99',500:'#7b7174',600:'#5d5457',700:'#433c3e',800:'#2a2526',900:'#1b1718',950:'#121010'}}}}};
+ indigo:{50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a'}}}}};
 const applyTheme=()=>{const t=document.documentElement.dataset.theme;const d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d)};
 applyTheme();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -95,7 +97,7 @@ const norm=d=>{
   if(d.cfg.envios===undefined)d.cfg.envios='🛵 Entrega a domicilio en la ciudad';
   if(d.cfg.eslogan===undefined){const L=d.cfg.tienda==='Lirios Store';d.cfg.eslogan=L?'Vestidos con la gracia y la belleza del campo':'';d.cfg.bienvenida='';d.cfg.destacado=L?'Considerad los lirios del campo, cómo crecen: no trabajan ni hilan; pero os digo, que ni aun Salomón con toda su gloria se vistió así como uno de ellos.':'';d.cfg.destRef=L?'Mateo 6:28-29':''}
   if(!d.cfg.asesores)d.cfg.asesores=d.cfg.wa?[{n:'Ventas',t:String(d.cfg.wa)}]:[];
-  ['movs','egresos','abonos','ventas','productos','apartados','invs','perdidas'].forEach(k=>{if(!d[k])d[k]=[]});
+  ['movs','egresos','abonos','ventas','productos','apartados','invs','perdidas','devs'].forEach(k=>{if(!d[k])d[k]=[]});
   if(!d.clientes)d.clientes={};
   if(!d.del||typeof d.del!=='object')d.del={};
   if(!d.res||typeof d.res!=='object')d.res={};
@@ -132,30 +134,38 @@ function calc(s){
     else if(p==='Pago Móvil Bs'){I.pm+=u;I.pmBs+=bs}
     else if(m.pagada)I.credPag+=u;else I.credPend+=u});
   const merc={uds:sum(s.productos,'stock'),costo:s.productos.reduce((t,p)=>t+p.stock*p.costo,0),venta:s.productos.reduce((t,p)=>t+p.stock*p.precio,0)};
-  return{c,abOk,abPend,I,merc,gastos:sum(s.egresos,'usd'),cobrado:c.efUsd+c.efBs+c.pm+abOk,cxc:sum(Object.values(s.clientes).map(v=>({v})),'v')};
+  return{c,abOk,abPend,I,merc,gastos:sum(s.egresos,'usd'),cobrado:c.efUsd+c.efBs+c.pm+abOk,cxc:sum(Object.values(s.clientes).filter(v=>v>0.0001).map(v=>({v})),'v')};
 }
 
-const inp='w-full rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm outline-none transition-shadow focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 dark:focus:ring-indigo-900';
-const card='rounded-2xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 p-4 shadow-[0_1px_2px_rgba(31,27,28,.04)]';
-const btn='rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[.98] text-white text-sm font-medium px-4 py-2.5 transition';
-const btn2='rounded-xl border border-slate-200 dark:border-slate-600 text-sm px-3 py-1.5 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-[.98] transition';
+const inp='w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 dark:focus:ring-indigo-900/40';
+const card='rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 shadow-sm';
+const btn='rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-[.98] text-white text-sm font-semibold px-4 py-2.5 shadow-sm transition';
+const btn2='rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm font-medium px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-700 active:scale-[.98] transition';
+const rd2=x=>Math.round((+x||0)*100)/100;
+const canon=(cl,n)=>{const t=String(n||'').replace(/\s+/g,' ').trim(),k=normH(t);return Object.keys(cl||{}).find(x=>normH(x)===k)||t};
+const nombreOk=t=>/[a-záéíóúüñ]{2,}/i.test(String(t||''));
+const osa1=(a,b)=>{if(a===b)return true;const la=a.length,lb=b.length;if(Math.abs(la-lb)>1)return false;let i=0;while(i<la&&i<lb&&a[i]===b[i])i++;if(la===lb){if(a.slice(i+1)===b.slice(i+1))return true;return i+1<la&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)}return la>lb?a.slice(i+1)===b.slice(i):b.slice(i+1)===a.slice(i)};
+const STOPW=['blue','de','del','la','el','las','los','para','con','un','una','y'];
+const hit=(w,t)=>{if(STOPW.includes(w)||t.includes(w))return true;const b=w.replace(/(es|s)$/,'');if(b.length>=3&&b!==w&&t.includes(b))return true;if(w.length>=5){const tk=t.split(/[^a-z0-9]+/);return tk.some(k=>k.length>=4&&(osa1(w,k)||osa1(b,k)))}return false};
+const refUsada=(s,r,idx)=>{const k=String(r==null?'':r).replace(/\D/g,'').replace(/^0+/,'');if(!k)return null;const f=y=>String(y.ref||'').replace(/\D/g,'').replace(/^0+/,'')===k&&y.id!==idx;return s.ventas.find(f)||s.abonos.find(f)||null};
+const parseNum=v=>{const x=numB(v);return isNaN(x)?0:x};
 const F=({l,children})=>html`<label class="block text-xs font-medium text-slate-600 dark:text-slate-300">${l}<div class="mt-1">${children}</div></label>`;
 const Badge=({t})=>{const c={'Por Confirmar':'bg-amber-100 text-amber-800','Confirmado':'bg-emerald-100 text-emerald-800','Crédito':'bg-sky-100 text-sky-800','Pagado':'bg-slate-100 text-slate-700'}[t];return html`<span class=${'px-2 py-0.5 rounded-full text-xs '+c}>${t}</span>`};
 const Stat=({l,v,sub,c=''})=>html`<div class=${card}><div class="text-xs text-slate-500 dark:text-slate-400">${l}</div><div class=${'text-lg font-semibold '+c}>${v}</div>${sub&&html`<div class="text-xs text-slate-500 dark:text-slate-400">${sub}</div>`}</div>`;
 const Msg=({t,ok})=>t?html`<p class=${'text-sm '+(ok?'text-emerald-600':'text-rose-600')}>${t}</p>`:null;
-const Del=({on,ask,set,id})=>ask===id?html`<span class="whitespace-nowrap"><button class="text-xs text-rose-600 font-semibold px-1" onClick=${on}>Borrar</button><button class="text-xs px-1" onClick=${()=>set(null)}>✕</button></span>`:html`<button title="Borrar" class="px-1" onClick=${()=>set(id)}>🗑️</button>`;
+const Del=({on,ask,set,id})=>ask===id?html`<span class="whitespace-nowrap"><button class="text-sm text-rose-700 font-semibold px-2" onClick=${on}>Sí, borrar</button><button class="text-sm px-2" onClick=${()=>set(null)}>No</button></span>`:html`<button title="Borrar" class="text-sm px-2" onClick=${()=>set(id)}>🗑️ Borrar</button>`;
 
 function Ventas({s,up}){
   const disp=s.productos.filter(p=>p.stock>0);
   const [f,setF]=useState({fecha:today(),pid:'',q:'',cant:'1',mUsd:'',mBs:'',ult:'usd',pago:'Efectivo $',cliente:'',ref:'',por:VEND()}),[zoom,setZoom]=useState(null);
-  const [err,setErr]=useState('');
+  const [err,setErr]=useState(''),[okM,setOkM]=useState(null),lk=React.useRef(0),[ab,setAb]=useState(false);
   const mailN=String(CMAIL||'').split('@')[0],[otro,setOtro]=useState(false);
   const vendedores=[...new Set([...((s.cfg&&s.cfg.asesores)||[]).map(a=>a.n),...s.ventas.slice(0,300).map(v=>v.por),VEND(),mailN].map(x=>String(x||'').trim()).filter(Boolean))].slice(0,8);
   const tz=tasaDe(s,f.fecha).t;
   const p=s.productos.find(x=>x.id===f.pid&&x.stock>0)||null;
   const words=normH(f.q).split(/\s+/).filter(Boolean);
   const gsz=x=>x.gid?disp.filter(y=>y.gid===x.gid):[x];
-  const matches=(()=>{const sg=new Set();return disp.filter(x=>{const t=normH(lab(x)+' '+codDe(x)+' '+x.cat+' '+(x.sub||''));return words.every(w=>t.includes(w))}).filter(x=>{if(!x.gid)return true;if(sg.has(x.gid))return false;sg.add(x.gid);return true})})();
+  const matches=(()=>{const sg=new Set();return disp.filter(x=>{const t=normH(lab(x)+' '+codDe(x)+' '+x.cat+' '+(x.sub||'')+' '+(x.pub||''));return words.every(w=>hit(w,t))}).filter(x=>{if(!x.gid)return true;if(sg.has(x.gid))return false;sg.add(x.gid);return true})})();
   const cfg=s.cfg||{descEf:3,tipoEf:'$'};
   const set=k=>e=>setF({...f,[k]:e.target.value});
   const setU=e=>{const v=e.target.value;setF({...f,ult:'usd',mUsd:v,mBs:v===''?'':(n2(v)*tz).toFixed(2)})};
@@ -166,24 +176,39 @@ function Ventas({s,up}){
   const vc=ventaCalc(s,p,f.pago,cant,mont,f.fecha),usd=vc.usd,dU=descEfU(s,p,f.pago,f.fecha);
   const pm=f.pago==='Pago Móvil Bs';
   const setCfg=(k,v)=>up(c=>{c.cfg=c.cfg||{descEf:3,tipoEf:'$'};c.cfg[k]=v});
+  const guardar=()=>{
+    const cli0=f.cliente.trim(),vid=uid();
+    up(x=>{const z=x.productos.find(y=>y.id===p.id);z.stock-=cant;const cli=cli0?canon(x.clientes,cli0):'Mostrador';
+      x.ventas.unshift({id:vid,fecha:f.fecha,pid:p.id,nombre:lab(p),cat:p.cat,cant,usd,bs:usd*tz,tasa:tz,costo:z.costo,lista:vc.lista,aplic:vc.aplic,dEf:vc.dEf,reb:vc.reb,pago:f.pago,cliente:cli,ref:pm?f.ref.trim():'',estatus:pm?'Por Confirmar':f.pago==='Crédito'?'Crédito':'Pagado',por:f.por.trim()});
+      if(f.pago==='Crédito')x.clientes[cli]=rd2(n2(x.clientes[cli])+usd)});
+    try{localStorage.setItem('lirios-vend',f.por.trim())}catch(e){}
+    setOkM({id:vid,t:'✓ Venta registrada: '+lab(p)+' · '+USD(usd)+(f.pago==='Crédito'?' (fiado a '+cli0+')':'')});setErr('');setAb(false);setTimeout(()=>scrollTo(0,0),50);
+    setF({...f,pid:'',q:'',cant:'1',mUsd:'',mBs:'',ref:'',cliente:''});
+  };
   const add=()=>{
+    if(Date.now()-lk.current<1500)return;
     if(!p)return setErr('Busca y elige un producto de la lista.');
+    if(n2(f.cant)!==cant)return setErr('La cantidad debe ser un número entero (1, 2, 3…).');
     if(cant<=0)return setErr('Indica la cantidad.');
     if(cant>p.stock)return setErr('Solo quedan '+p.stock+' unidades en inventario.');
     if(usd<=0)return setErr('El monto debe ser mayor a cero.');
+    if(f.fecha>today())return setErr('La fecha no puede ser futura.');
     if(pm&&!f.ref.trim())return setErr('El Pago Móvil exige número de referencia.');
-    if(f.pago==='Crédito'&&!f.cliente.trim())return setErr('El crédito requiere el nombre del cliente.');
+    if(f.pago==='Crédito'&&!nombreOk(f.cliente))return setErr('El crédito requiere el nombre de la clienta (con letras).');
     if(!f.por.trim())return setErr('Elige quién hizo la venta (así queda el responsable registrado).');
-    setErr('');
-    up(x=>{const z=x.productos.find(y=>y.id===p.id);z.stock-=cant;const cli=f.cliente.trim()||'Mostrador';
-      x.ventas.unshift({id:uid(),fecha:f.fecha,pid:p.id,nombre:lab(p),cat:p.cat,cant,usd,bs:usd*tz,tasa:tz,costo:z.costo,lista:vc.lista,aplic:vc.aplic,dEf:vc.dEf,reb:vc.reb,pago:f.pago,cliente:cli,ref:pm?f.ref.trim():'',estatus:pm?'Por Confirmar':f.pago==='Crédito'?'Crédito':'Pagado',por:f.por.trim()});
-      if(f.pago==='Crédito')x.clientes[cli]=n2(x.clientes[cli])+usd});
-    try{localStorage.setItem('lirios-vend',f.por.trim())}catch(e){}
-    setF({...f,cant:'1',mUsd:'',mBs:'',ref:'',cliente:''});
+    setErr('');lk.current=Date.now();
+    const av=[];
+    if(mont!==null&&vc.aplic>0&&usd>vc.aplic*2)av.push('Vas a cobrar '+USD(usd)+' y esa prenda cuesta '+USD(vc.aplic)+'.');
+    if(pm){const d=refUsada(s,f.ref.trim());if(d)av.push('El número de referencia '+f.ref.trim()+' ya está en otra operación ('+(d.cliente||'sin cliente')+').')}
+    if(av.length)return preguntar(av.join(' ')+' ¿Registrar de todos modos?',()=>{lk.current=Date.now();guardar()});
+    guardar();
   };
+  const deshacer=()=>{if(!okM)return;const v=s.ventas.find(y=>y.id===okM.id);if(!v){setOkM(null);return}up(x=>{x.ventas=x.ventas.filter(y=>y.id!==v.id);const z=x.productos.find(y=>y.id===v.pid);if(z)z.stock+=v.cant;if(v.pago==='Crédito')x.clientes[v.cliente]=rd2(n2(x.clientes[v.cliente])-v.usd)});setOkM(null)};
   const dia=s.ventas.filter(v=>v.fecha===f.fecha);
   return html`<div class="space-y-4">
-    <div class=${card}><h2 class="font-semibold mb-3">Nueva venta</h2>
+    <div class=${card}><button type="button" class=${'w-full flex items-center justify-between gap-3 text-left rounded-lg '+(ab?'':'bg-indigo-600 text-white px-4 py-3 shadow-sm')} onClick=${()=>{setAb(!ab);setErr('')}}><span class=${ab?'font-semibold text-base':'font-semibold text-base'}>${ab?'Nueva venta':'+ Nueva venta'}</span><span class=${'text-sm '+(ab?'text-slate-500':'text-indigo-100')}>${ab?'Cerrar ▲':'Tocar para abrir ▼'}</span></button>
+      ${okM&&html`<div class="mt-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm p-3 flex justify-between items-center gap-2"><span>${okM.t}</span><button class="underline font-semibold py-1 px-2" onClick=${deshacer}>Deshacer</button></div>`}
+      <div class=${ab?'mt-3':'hidden'}>
       <input class=${inp} placeholder="🔍 Buscar producto (nombre, talla, color…)" value=${f.q} onChange=${set('q')} onKeyDown=${e=>{if(e.key==='Enter'&&matches[0]){e.preventDefault();pick(matches[0])}}}/>
       ${f.q.trim()&&html`<div>
       <div class="mt-2 max-h-52 overflow-y-auto rounded-lg border border-slate-200 dark:border-slate-700 divide-y divide-slate-100 dark:divide-slate-700">
@@ -210,11 +235,10 @@ function Ventas({s,up}){
       <p class="mt-2 text-xs text-slate-500">Si dejas el monto vacío se cobra el precio de la prenda, o el de su oferta si tiene una activa. Si cobras menos, la diferencia se anota en <b>Rebajas y otras</b>. Si escribes $ o Bs, el otro se calcula con la tasa del ${f.fecha}.</p>
       <div class="mt-3 flex flex-wrap items-center gap-4"><div class="text-sm">Total: <b>${USD(usd)}</b> · <b>${BS(usd*tz)}</b> <span class="text-xs text-slate-500">(tasa ${tz})</span>${vc.reb>0.0001&&html` <span class="text-amber-600">· Rebaja: ${USD(vc.reb)}</span>`}</div><button class=${btn} onClick=${add}>Registrar venta</button></div>
       <${Msg} t=${err}/>
-</div>
+</div></div>
     ${zoom&&html`<div class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick=${()=>setZoom(null)}><img src=${zoom} class="max-w-full max-h-full rounded-xl" alt=""/></div>`}
     <div class=${card}><div class="flex justify-between mb-2"><h2 class="font-semibold">Ventas del ${f.fecha}</h2><span class="text-sm">${USD(sum(dia,'usd'))} · ${BS(sum(dia,'bs'))}</span></div>
-      <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-xs text-slate-500"><th class="py-1">Producto</th><th>Cant.</th><th>Cliente</th><th>Pago</th><th class="text-right">Total $</th><th class="text-right">Total Bs</th><th>Estatus</th></tr></thead>
-      <tbody>${dia.map(v=>html`<tr key=${v.id} class="border-t border-slate-100 dark:border-slate-700"><td class="py-1.5">${v.nombre}</td><td>${v.cant}</td><td>${v.cliente}${v.por&&html`<div class="text-xs text-slate-500">Vendió: ${v.por}</div>`}</td><td>${v.pago}${v.ref&&html` <span class="text-xs text-slate-500">#${v.ref}</span>`}</td><td class="text-right">${USD(v.usd)}${n2(v.reb)>0.0001&&html`<div class="text-xs text-amber-600">rebaja ${USD(v.reb)}</div>`}</td><td class="text-right">${BS(v.bs)}</td><td><${Badge} t=${v.estatus}/></td></tr>`)}</tbody></table>
+      <div>${dia.map(v=>html`<div key=${v.id} class="flex justify-between gap-3 border-t border-slate-100 dark:border-slate-700 py-2.5"><div class="min-w-0"><div class="text-sm font-semibold">${v.nombre}${v.cant>1?' · x'+v.cant:''}</div><div class="text-xs text-slate-500">${v.cliente}${v.por?' · Vendió: '+v.por:''}</div><div class="text-xs text-slate-500 mt-0.5">${v.pago}${v.ref?' #'+v.ref:''} <${Badge} t=${v.estatus}/></div></div><div class="text-right whitespace-nowrap"><b>${USD(v.usd)}</b>${n2(v.reb)>0.0001&&html`<div class="text-xs text-amber-600">rebaja ${USD(v.reb)}</div>`}<div class="text-xs text-slate-500">${BS(v.bs)}</div></div></div>`)}
       ${!dia.length&&html`<p class="text-sm text-slate-500 py-3">Sin ventas en esta fecha.</p>`}</div></div></div>`;
 }
 
@@ -305,7 +329,7 @@ function Prod({p,up,reb,ms,ap,nv,sib=[],ed}){
     else{const cost=n2(d.costo),fc2=d.fecha||today(),bsM=d.pago==='Efectivo Bs'||d.pago==='Pago Móvil Bs',m0=EX[0];
       if(m0){m0.cant=Math.max(0,n2(m0.cant)+df);m0.costo=cost;m0.usd=m0.cant*cost;m0.pago=d.pago;m0.fecha=fc2;m0.bs=bsM?m0.usd*tasaDe(x,fc2).t:null}
       else if(ns>0){const usd=ns*cost;x.movs.unshift({id:uid(),fecha:fc2,pid:z.id,nombre:lab(z),tipo:'Entrada',cant:ns,costo:cost,usd,pago:d.pago,bs:bsM?usd*tasaDe(x,fc2).t:null,pagada:false,nota:'Producto nuevo'})}
-      z.stock=ns;z.costo=cost}
+      z.stock=ns;z.costo=cost;if(cost>0)x.ventas.forEach(v=>{if(v.pid===z.id&&!n2(v.costo))v.costo=cost})}
     x.movs.forEach(y=>{if(y.pid===z.id)y.nombre=lab(z)});
     if(ft!==undefined)z.foto=!!ft;
     if(sib.length){const ids=sib.map(y=>y.id);x.productos.forEach(y=>{if(!ids.includes(y.id))return;
@@ -338,7 +362,7 @@ function Prod({p,up,reb,ms,ap,nv,sib=[],ed}){
       ${m==='add'&&html`<input type="number" min="0" step="any" class=${inp} placeholder=${'Costo por unidad en $ (actual '+USD(p.costo)+')'} value=${c} onChange=${e=>setC(e.target.value)}/>
         <div class="grid grid-cols-2 gap-2"><${F} l="Fecha de la compra"><input type="date" class=${inp} value=${fc} onChange=${e=>setFc(e.target.value)}/><//><${F} l="Cómo se pagó"><select class=${inp} value=${pg} onChange=${e=>setPg(e.target.value)}>${COMPRA_PAGOS.map(x=>html`<option key=${x} value=${x}>${compraLab(x)}</option>`)}</select><//></div>`}
       <input class=${inp} placeholder=${m==='add'?'Nota (opcional)':'Motivo (dañado, regalo, devuelto…)'} value=${nt} onChange=${e=>setNt(e.target.value)}/>
-      <${Msg} t=${err}/><div class="flex gap-2"><button class=${btn} onClick=${ok}>${m==='add'?'Añadir al inventario':'Quitar del inventario'}</button><button class=${btn2} onClick=${close}>Cancelar</button></div></div>`}
+      ${m==='rem'&&html`<p class="text-xs text-slate-500">Si cargaste de más por equivocación, es mejor borrar esa entrada en <b>Inventario → Historial</b>: así también se corrige lo que aparece invertido.</p>`}<${Msg} t=${err}/><div class="flex gap-2"><button class=${btn} onClick=${ok}>${m==='add'?'Añadir al inventario':'Quitar del inventario'}</button><button class=${btn2} onClick=${close}>Cancelar</button></div></div>`}
     ${m==='var'&&html`<div class="mt-2 space-y-2 bg-slate-50 dark:bg-slate-900 rounded-lg p-3">
       <p class="text-xs text-slate-500">Agrega otra variante de esta prenda (mismo nombre, foto y precio) con otro color o talla.</p>
       <div class="grid grid-cols-3 gap-2"><input class=${inp} placeholder="Color" value=${vr.color} onChange=${e=>setVr({...vr,color:e.target.value})}/><input class=${inp} placeholder="Talla" value=${vr.talla} onChange=${e=>setVr({...vr,talla:e.target.value})}/><input type="number" min="0" step="1" class=${inp} placeholder="Cant." value=${vr.stock} onChange=${e=>setVr({...vr,stock:e.target.value})}/></div>
@@ -391,7 +415,7 @@ function MovRow({x,up}){
     if(z)z.stock=Math.max(0,z.stock+(ent?-n2(mm.cant):n2(mm.cant)));c.movs=c.movs.filter(y=>y.id!==x.id)});
   return html`<div class="border-t border-slate-100 dark:border-slate-700 py-1.5 text-sm"><div class="flex flex-wrap justify-between items-center gap-2"><span class="flex items-center gap-2 min-w-0"><${FotoBox} src=${FOTOS[x.pid]} cls="w-9 h-9"/><span class="min-w-0">${x.fecha} · ${x.nombre}${x.nota?html` <span class="text-xs text-slate-500">(${x.nota})</span>`:''}${ent&&html`<div class="text-xs text-slate-500">${compraLab(x.pago||'Efectivo $')} · ${USD(x.usd!=null?x.usd:n2(x.cant)*n2(x.costo))}</div>`}</span></span>
     <span class="flex items-center gap-2"><b class=${ent?'text-emerald-600':'text-rose-600'}>${ent?'+':'−'}${+n2(x.cant).toFixed(2)}</b>${ent&&x.pago==='Crédito'&&html`<button class=${btn2+' !py-0.5 text-xs'} onClick=${()=>up(c=>{const mm=c.movs.find(y=>y.id===x.id);if(mm)mm.pagada=!mm.pagada})}>${x.pagada?'✓ Pagada':'Marcar pagada'}</button>`}
-      <button class=${btn2+' !py-0.5 text-xs'} onClick=${()=>{setErr('');setD({fecha:x.fecha,cant:x.cant,costo:x.costo,pago:x.pago||'Efectivo $',nota:x.nota||''});setM(m==='e'?null:'e')}}>✏️</button>
+      <button class=${btn2+' !py-0.5 text-xs'} onClick=${()=>{setErr('');setD({fecha:x.fecha,cant:x.cant,costo:x.costo,pago:x.pago||'Efectivo $',nota:x.nota||''});setM(m==='e'?null:'e')}}>✏️ Editar</button>
       ${m==='d'?html`<span class="text-xs">¿Eliminar? <button class="text-rose-600 font-semibold" onClick=${del}>Sí</button> <button onClick=${()=>setM(null)}>No</button></span>`:html`<button class=${btn2+' !py-0.5 text-xs'} onClick=${()=>setM('d')}>🗑️</button>`}</span></div>
     ${m==='e'&&html`<div class="mt-2 grid grid-cols-2 gap-2 bg-slate-50 dark:bg-slate-900 rounded-lg p-3">
       <${F} l="Fecha"><input type="date" class=${inp} value=${d.fecha} onChange=${e=>setD({...d,fecha:e.target.value})}/><//>
@@ -447,8 +471,8 @@ function Inventario({s,up,k}){
   const [nw,setNw]=useState(!!(window.__COMP&&window.__COMP.length)),[cm,setCm]=useState(false),[q,setQ]=useState(''),[cat,setCat]=useState('Todas'),[vista,setVista]=useState('stock'),[hf,setHf]=useState('todo'),[hn,setHn]=useState(60);
   const words=normH(q).split(/\s+/).filter(Boolean);
   const nAg=s.productos.filter(p=>p.stock<=0).length;
-  const L=vista==='hist'?[]:s.productos.filter(p=>(vista==='todo'||(vista==='stock'?p.stock>0:p.stock<=0))&&(cat==='Todas'||p.cat===cat)&&words.every(w=>normH(lab(p)+' '+codDe(p)+' '+p.cat+' '+(p.sub||'')).includes(w)));
-  const HI=[...s.movs.map(m=>({k:'m',f:m.fecha||'',m,id:m.id})),...s.ventas.map(v=>({k:'v',f:v.fecha||'',v,id:v.id})),...(s.apartados||[]).map(a=>({k:'a',f:a.fecha||'',a,id:a.id}))].filter(x=>{const nm=x.k==='m'?x.m.nombre:x.k==='v'?x.v.nombre:x.a.nombre;return words.every(w=>normH(nm||'').includes(w))}).filter(x=>hf==='todo'||(hf==='compras'&&x.k==='m'&&x.m.tipo==='Entrada')||(hf==='ventas'&&x.k==='v')||(hf==='apartados'&&x.k==='a')||(hf==='salidas'&&x.k==='m'&&x.m.tipo==='Salida')).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0);
+  const L=vista==='hist'?[]:s.productos.filter(p=>(vista==='todo'||(vista==='stock'?p.stock>0:p.stock<=0))&&(cat==='Todas'||p.cat===cat)&&words.every(w=>hit(w,normH(lab(p)+' '+codDe(p)+' '+p.cat+' '+(p.sub||'')+' '+(p.pub||'')))));
+  const HI=[...s.movs.map(m=>({k:'m',f:m.fecha||'',m,id:m.id})),...s.ventas.map(v=>({k:'v',f:v.fecha||'',v,id:v.id})),...(s.apartados||[]).map(a=>({k:'a',f:a.fecha||'',a,id:a.id}))].filter(x=>{const nm=x.k==='m'?x.m.nombre:x.k==='v'?x.v.nombre:x.a.nombre;return words.every(w=>hit(w,normH(nm||'')))}).filter(x=>hf==='todo'||(hf==='compras'&&x.k==='m'&&x.m.tipo==='Entrada')||(hf==='ventas'&&x.k==='v')||(hf==='apartados'&&x.k==='a')||(hf==='salidas'&&x.k==='m'&&x.m.tipo==='Salida')).sort((a,b)=>a.f<b.f?1:a.f>b.f?-1:0);
   const rebOf={};s.ventas.forEach(v=>{rebOf[v.pid]=(rebOf[v.pid]||0)+n2(v.reb)});
   const PR=(p,cp,x)=>html`<${ProdRow} key=${p.id+(x?'e':'')} cp=${cp} ...${x||{}} p=${p} reb=${rebOf[p.id]||0} up=${up} ms=${s.movs.filter(m=>m.pid===p.id&&m.tipo==='Entrada')} ap=${(s.apartados||[]).filter(a=>a.pid===p.id).length} nv=${s.ventas.filter(v=>v.pid===p.id).length} sib=${p.gid?s.productos.filter(y=>y.gid===p.gid&&y.id!==p.id):[]}/>`;
   return html`<div class="space-y-4">
@@ -475,18 +499,18 @@ const FILT=['Todas','Crédito','Efectivo $','Efectivo Bs','Pago Móvil Bs'];
 function Vendidos({s,up}){
   const [q,setQ]=useState(''),[fp,setFp]=useState('Todas'),[op,setOp]=useState({}),[cf,setCf]=useState(null),[ed,setEd]=useState(null),[f,setF]=useState({}),[err,setErr]=useState('');
   const words=normH(q).split(/\s+/).filter(Boolean);
-  const vs=s.ventas.filter(v=>(fp==='Todas'||v.pago===fp)&&words.every(w=>normH(v.nombre+' '+(v.cliente||'')+' '+(v.ref||'')).includes(w)));
+  const vs=s.ventas.filter(v=>(fp==='Todas'||v.pago===fp)&&words.every(w=>hit(w,normH(v.nombre+' '+(v.cliente||'')+' '+(v.ref||'')))));
   const dias=[...new Set(vs.map(v=>v.fecha))].sort().reverse();
   const isOpen=d=>op[d]===undefined?d===dias[0]:op[d];
   const gan=v=>v.usd-v.cant*n2(v.costo);
-  const del=v=>{up(x=>{x.ventas=x.ventas.filter(y=>y.id!==v.id);const z=x.productos.find(y=>y.id===v.pid);if(z)z.stock+=v.cant;if(v.pago==='Crédito')x.clientes[v.cliente]=Math.max(0,n2(x.clientes[v.cliente])-v.usd)});setCf(null)};
+  const del=v=>{up(x=>{x.ventas=x.ventas.filter(y=>y.id!==v.id);const z=x.productos.find(y=>y.id===v.pid);if(z)z.stock+=v.cant;if(v.pago==='Crédito')x.clientes[v.cliente]=rd2(n2(x.clientes[v.cliente])-v.usd)});setCf(null)};
   const orig=ed?s.ventas.find(x=>x.id===ed):null;
   const tzE=orig?(f.fecha===orig.fecha?orig.tasa:tasaDe(s,f.fecha).t):1;
   const pe=s.productos.find(x=>x.id===f.pid);
   const cantE=Math.floor(n2(f.cant));
   const montE=f.mUsd===''?null:(f.ult==='bs'?n2(f.mBs)/tzE:n2(f.mUsd));
   const vcE=ventaCalc(s,pe,f.pago,cantE,montE,f.fecha),usdE=vcE.usd;
-  const setE=k=>e=>setF({...f,[k]:e.target.value});
+  const setE=k=>e=>{const val=e.target.value;if(k==='cant'&&orig&&orig.cant>0&&f.pid===orig.pid){const nc=Math.floor(n2(val)),u=orig.usd/orig.cant;setF({...f,cant:val,mUsd:nc>0?(u*nc).toFixed(2):'',mBs:nc>0?(u*nc*tzE).toFixed(2):'',ult:'usd'})}else if(k==='pid')setF({...f,pid:val,mUsd:'',mBs:''});else setF({...f,[k]:val})};
   const setU=e=>{const v=e.target.value;setF({...f,ult:'usd',mUsd:v,mBs:v===''?'':(n2(v)*tzE).toFixed(2)})};
   const setB=e=>{const v=e.target.value;setF({...f,ult:'bs',mBs:v,mUsd:v===''?'':(n2(v)/tzE).toFixed(2)})};
   const startE=v=>{if(ed===v.id){setEd(null);return}setCf(null);setErr('');setEd(v.id);setF({fecha:v.fecha,pid:v.pid,cant:String(v.cant),mUsd:v.usd.toFixed(2),mBs:v.bs.toFixed(2),ult:'usd',pago:v.pago,cliente:v.cliente==='Mostrador'?'':v.cliente,ref:v.ref||''})};
@@ -494,22 +518,24 @@ function Vendidos({s,up}){
     const v=orig;if(!v)return;
     const pm=f.pago==='Pago Móvil Bs';
     if(cantE<=0)return setErr('Indica la cantidad.');
+    if(f.fecha>today())return setErr('La fecha no puede ser futura.');
+    if(f.pago==='Crédito'&&!nombreOk(f.cliente))return setErr('El crédito requiere el nombre de la clienta (con letras).');
     if(usdE<=0)return setErr('El monto debe ser mayor a cero.');
     if(pm&&!f.ref.trim())return setErr('El Pago Móvil exige número de referencia.');
     if(f.pago==='Crédito'&&!f.cliente.trim())return setErr('El crédito requiere el nombre del cliente.');
     const avail=pe?pe.stock+(pe.id===v.pid?v.cant:0):0;
     if(pe&&cantE>avail)return setErr('Solo hay '+avail+' unidades disponibles de ese producto.');
-    const tz=tzE,usd=usdE,cli=f.cliente.trim()||'Mostrador';
+    const tz=tzE,usd=usdE,cli=f.cliente.trim()?canon(s.clientes,f.cliente):'Mostrador';
     const same0=pe&&pe.id===v.pid&&n2(v.cant)>0&&n2(v.lista)>0&&!descEfU(s,pe,f.pago,f.fecha);
     const lista=pe?(same0?cantE*v.lista/v.cant:vcE.lista):usd,aplic=pe?(same0?cantE*n2(v.aplic)/v.cant:vcE.aplic):usd,reb=pe?Math.max(0,aplic-usd):0,dEf=pe?lista-aplic:0;
     up(x=>{
       const op=x.productos.find(y=>y.id===v.pid);if(op)op.stock+=v.cant;
-      if(v.pago==='Crédito')x.clientes[v.cliente]=Math.max(0,n2(x.clientes[v.cliente])-v.usd);
+      if(v.pago==='Crédito')x.clientes[v.cliente]=rd2(n2(x.clientes[v.cliente])-v.usd);
       const z=x.productos.find(y=>y.id===f.pid)||null;if(z)z.stock-=cantE;
       const same=v.pago==='Pago Móvil Bs'&&pm&&v.ref===f.ref.trim()&&Math.abs(v.bs-usd*tz)<0.005;
       const i=x.ventas.findIndex(y=>y.id===v.id);
       x.ventas[i]={...v,fecha:f.fecha,pid:f.pid,nombre:z?lab(z):v.nombre,cat:z?z.cat:v.cat,cant:cantE,usd,bs:usd*tz,tasa:tz,costo:z&&z.id!==v.pid?z.costo:v.costo,lista,aplic,reb,dEf,pago:f.pago,cliente:cli,ref:pm?f.ref.trim():'',estatus:pm?(same?v.estatus:'Por Confirmar'):f.pago==='Crédito'?'Crédito':'Pagado'};
-      if(f.pago==='Crédito')x.clientes[cli]=n2(x.clientes[cli])+usd});
+      if(f.pago==='Crédito')x.clientes[cli]=rd2(n2(x.clientes[cli])+usd)});
     setEd(null);setErr('')};
   const editPanel=()=>html`<div class="rounded-lg bg-slate-50 dark:bg-slate-900 p-3 space-y-2">
     <div class="text-sm font-medium">Editando venta</div>
@@ -536,7 +562,7 @@ function Vendidos({s,up}){
         <button class="w-full flex flex-wrap justify-between items-center gap-1 text-left" onClick=${()=>setOp({...op,[d]:!isOpen(d)})}><span class="font-semibold">${d} <span class="text-xs font-normal text-slate-500">· ${sum(L,'cant')} unidades</span></span><span class="text-sm"><b>${USD(sum(L,'usd'))}</b> · ${BS(sum(L,'bs'))} ${isOpen(d)?'▲':'▼'}</span></button>
         ${isOpen(d)&&html`<div class="mt-3 space-y-3"><div class="grid grid-cols-2 md:grid-cols-4 gap-2">${by.map(b=>html`<div key=${b.p} class="rounded-lg bg-slate-50 dark:bg-slate-900 p-2 text-sm"><div class="text-xs text-slate-500">${b.p} (${b.n})</div><div class="font-semibold">${USD(b.usd)}</div><div class="text-xs text-slate-500">${BS(b.bs)}</div></div>`)}</div>
           <div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr class="text-left text-xs text-slate-500"><th class="py-1">Producto</th><th>Cant.</th><th>Precio c/u</th><th>Cliente</th><th>Pago</th><th class="text-right">Total $</th><th class="text-right">Total Bs</th><th class="text-right">Ganancia</th><th>Estatus</th><th></th></tr></thead>
-          <tbody>${L.map(v=>html`<tr key=${v.id} class="border-t border-slate-100 dark:border-slate-700 align-top"><td class="py-1.5">${v.nombre}</td><td>${v.cant}</td><td class="whitespace-nowrap">${USD(v.usd/v.cant)}<div class="text-xs text-slate-500">${BS(v.bs/v.cant)}</div></td><td>${v.cliente}${v.por&&html`<div class="text-xs text-slate-500">Vendió: ${v.por}</div>`}</td><td>${v.pago}${v.ref&&html` <div class="text-xs text-slate-500">#${v.ref}</div>`}</td><td class="text-right">${USD(v.usd)}${n2(v.reb)>0.0001&&html`<div class="text-xs text-amber-600">rebaja ${USD(v.reb)}</div>`}</td><td class="text-right">${BS(v.bs)}</td><td class=${'text-right '+(gan(v)>=0?'text-emerald-600':'text-rose-600')}>${USD(gan(v))}</td><td><${Badge} t=${v.estatus}/></td><td class="whitespace-nowrap"><button title="Editar" class="px-1" onClick=${()=>startE(v)}>✏️</button><${Del} ask=${cf} set=${setCf} id=${v.id} on=${()=>del(v)}/></td></tr>`)}</tbody></table></div>
+          <tbody>${L.map(v=>html`<tr key=${v.id} class="border-t border-slate-100 dark:border-slate-700 align-top"><td class="py-1.5">${v.nombre}</td><td>${v.cant}</td><td class="whitespace-nowrap">${USD(v.usd/v.cant)}<div class="text-xs text-slate-500">${BS(v.bs/v.cant)}</div></td><td>${v.cliente}${v.por&&html`<div class="text-xs text-slate-500">Vendió: ${v.por}</div>`}</td><td>${v.pago}${v.ref&&html` <div class="text-xs text-slate-500">#${v.ref}</div>`}</td><td class="text-right">${USD(v.usd)}${n2(v.reb)>0.0001&&html`<div class="text-xs text-amber-600">rebaja ${USD(v.reb)}</div>`}</td><td class="text-right">${BS(v.bs)}</td><td class=${'text-right '+(gan(v)>=0?'text-emerald-600':'text-rose-600')}>${USD(gan(v))}</td><td><${Badge} t=${v.estatus}/></td><td class="whitespace-nowrap"><button title="Editar" class="px-1" onClick=${()=>startE(v)}>✏️ Editar</button><${Del} ask=${cf} set=${setCf} id=${v.id} on=${()=>del(v)}/></td></tr>`)}</tbody></table></div>
           ${ed&&L.some(x=>x.id===ed)&&editPanel()}
           <p class="text-xs text-slate-500">Al borrar una venta, las unidades vuelven al inventario. Al editarla, el inventario, el saldo del cliente y el resumen se ajustan solos.</p></div>`}
       </div>`})}
@@ -555,63 +581,92 @@ function CXC({s,up}){
   const open=n=>{setAb(ab===n&&!ed?null:n);setEd(null);setDc(null);reset()};
   const cerrar=()=>{setAb(null);setEd(null);reset()};
   const editA=a=>{setAb(a.cliente);setDc(null);setEd(a.id);setErr('');setFa(a.fecha);setMet(a.metodo);setM(String(a.monto));setRef(a.ref||'');setTm(a.moneda==='Bs'&&a.tasa?String(a.tasa):'');setSel(a.dv||[])};
-  const pay=()=>{
+  const pay0=()=>{
     const OL=ofertables(ab),chosen=OL.filter(x=>sel.includes(x.v.id)),desc=sum(chosen.map(x=>({d:x.d})),'d');
     if(usd<=0&&desc<=0)return setErr('Indica el monto.');
+    if(fa>today())return setErr('La fecha del pago no puede ser futura.');
     if(pm&&!ref.trim())return setErr('El Pago Móvil exige número de referencia.');
     if(mon==='Bs'&&tz<=0)return setErr('Indica la tasa de ese día.');
     const ant=ed?s.abonos.find(x=>x.id===ed):null;
     const sal=n2(s.clientes[ab])+(ant?ant.usd+n2(ant.desc):0),neto=Math.max(0,sal-desc),tot=Math.min(usd,neto),monto=usd>neto?(mon==='Bs'?neto*tz:neto):n2(m);
+    if(usd>neto+0.005)return setErr(neto>0.005?'Esa clienta debe '+USD(neto)+'. Escribe un monto de hasta '+USD(neto)+'.':'Esa clienta no debe nada.');
     const est=pm?(ant&&ant.metodo==='Pago Móvil Bs'&&ant.ref===ref.trim()&&Math.abs(ant.monto-monto)<0.005?ant.estatus:'Por Confirmar'):'Pagado';
-    up(c=>{c.clientes[ab]=Math.max(0,sal-desc-tot);
-      const nv={id:ant?ant.id:uid(),fecha:fa,reg:ant?ant.reg:today(),cliente:ab,metodo:met,ref:pm?ref.trim():'',moneda:mon,monto,usd:tot,desc,dv:chosen.map(x=>x.v.id),tasa:mon==='Bs'?tz:null,estatus:est};
+    const nid=ant?ant.id:uid();
+    up(c=>{c.clientes[ab]=rd2(Math.max(0,sal-desc-tot));
+      const nv={id:nid,fecha:fa,reg:ant?ant.reg:today(),cliente:ab,metodo:met,ref:pm?ref.trim():'',moneda:mon,monto,usd:tot,desc,dv:chosen.map(x=>x.v.id),tasa:mon==='Bs'?tz:null,estatus:est};
       c.ventas.forEach(v=>{if(v.ofAplic===nv.id)delete v.ofAplic});chosen.forEach(x=>{const vv=c.ventas.find(y=>y.id===x.v.id);if(vv)vv.ofAplic=nv.id});
       if(ant){const i=c.abonos.findIndex(x=>x.id===ed);c.abonos[i]=nv}else c.abonos.unshift(nv);
       if(mon==='Bs'&&tm!=='')upT(c,fa,tz)});
-    cerrar()};
+    if(!ant)setUlt({id:nid,cliente:ab});cerrar()};
+  const pay=()=>{const dup=pm?refUsada(s,ref.trim(),ed):null;if(dup)return preguntar('El número de referencia '+ref.trim()+' ya está registrado ('+(dup.cliente||'otra operación')+'). ¿Registrar de todos modos?',pay0);pay0()};
+  const devolver=(v,q)=>{
+    if(!(q>=1)||q>v.cant||Math.floor(q)!==q)return setErr('Escribe cuántas unidades devolvió (de 1 a '+v.cant+').');
+    up(c=>{const i=c.ventas.findIndex(y=>y.id===v.id);if(i<0)return;const o=c.ventas[i],ret=rd2(o.usd/o.cant*q);
+      const z=c.productos.find(y=>y.id===o.pid);if(z)z.stock=n2(z.stock)+q;
+      if(q>=o.cant)c.ventas.splice(i,1);else{const f=(o.cant-q)/o.cant;c.ventas[i]={...o,cant:o.cant-q,usd:rd2(o.usd*f),bs:rd2(o.bs*f),lista:n2(o.lista)*f,aplic:n2(o.aplic)*f,reb:n2(o.reb)*f,dEf:n2(o.dEf)*f}}
+      c.clientes[o.cliente]=rd2(n2(c.clientes[o.cliente])-ret);
+      c.devs=c.devs||[];c.devs.unshift({id:uid(),fecha:today(),cliente:o.cliente,nombre:o.nombre,cant:q,usd:ret,pid:o.pid})});
+    setDvr(null);setErr('')};
+  const renombrar=n=>{const nn=canon(s.clientes,rn);if(!nombreOk(nn))return setNcm('Escribe el nombre nuevo (con letras).');if(nn===n)return setNcm('Ese ya es su nombre.');setNcm('');
+    preguntar(nn in s.clientes?('Ya existe una cuenta llamada '+nn+'. Se unirán las dos cuentas y se sumarán sus saldos. ¿Continuar?'):('¿Cambiar el nombre de '+n+' a '+nn+'?'),()=>{
+      up(c=>{c.ventas.forEach(v=>{if(v.cliente===n)v.cliente=nn});c.abonos.forEach(a=>{if(a.cliente===n)a.cliente=nn});(c.perdidas||[]).forEach(a=>{if(a.cliente===n)a.cliente=nn});(c.devs||[]).forEach(a=>{if(a.cliente===n)a.cliente=nn});c.clientes[nn]=rd2(n2(c.clientes[nn])+n2(c.clientes[n]));delete c.clientes[n]});
+      setRn('');ver1(nn)})};
   const delA=a=>{up(c=>{c.abonos=c.abonos.filter(x=>x.id!==a.id);c.clientes[a.cliente]=n2(c.clientes[a.cliente])+a.usd+n2(a.desc);c.ventas.forEach(v=>{if(v.ofAplic===a.id)delete v.ofAplic})});setCf(null)};
   const movs=n=>[...s.ventas.filter(v=>v.pago==='Crédito'&&v.cliente===n).map(v=>({k:'c',id:v.id,fecha:v.fecha,d:v})),...s.abonos.filter(a=>a.cliente===n).map(a=>({k:'a',id:a.id,fecha:a.fecha,d:a}))].sort((x,y)=>x.fecha<y.fecha?1:x.fecha>y.fecha?-1:0);
-  const tot=sum(Object.values(s.clientes).map(v=>({v})),'v');
+  const tot=sum(Object.values(s.clientes).filter(v=>v>0.0001).map(v=>({v})),'v');
   const porDe=n=>[...new Set(s.ventas.filter(v=>v.pago==='Crédito'&&v.cliente===n).map(v=>String(v.por||'').trim()).filter(Boolean))];
   const aseCx=[...new Set(Object.keys(s.clientes).flatMap(porDe))].sort((a,b)=>a.localeCompare(b,'es'));
   const fvA=aseCx.includes(fv)?fv:'Todos';
   const CL=Object.entries(s.clientes).filter(([n])=>fvA==='Todos'||porDe(n).includes(fvA));
   const totF=sum(CL.map(([,v])=>({v})),'v');
-  return html`<div class="space-y-4">
-    <${Stat} l="Total por cobrar" v=${USD(tot)} sub=${BS(tot*s.tasa)+' a la tasa actual'} c="text-sky-600"/>
-    <div class=${card}><h2 class="font-semibold mb-2">Clientes</h2>
-      ${aseCx.length>0&&html`<div class="mb-2"><div class="flex flex-wrap gap-2 text-sm">${['Todos',...aseCx].map(a=>html`<button key=${a} class=${'rounded-full px-3 py-1 border '+(fvA===a?'bg-indigo-600 text-white border-indigo-600':'border-slate-300 dark:border-slate-600')} onClick=${()=>setFv(a)}>${a==='Todos'?'Todos':'👤 '+a}</button>`)}</div>${fvA!=='Todos'&&html`<div class="text-xs text-slate-500 mt-1">Por cobrar de las ventas de ${fvA}: <b class="text-rose-600">${USD(totF)}</b> · ${CL.length} cliente(s)</div>`}</div>`}
-      ${CL.sort((x,y)=>{const dx=x[1]>0.0001,dy=y[1]>0.0001;if(dx&&dy)return y[1]-x[1];if(dx!==dy)return dx?-1:1;return x[0].localeCompare(y[0],'es')}).map(([n,v])=>html`<div key=${n} class="border-t border-slate-100 dark:border-slate-700 py-2">
-        <div class="flex flex-wrap items-center justify-between gap-2"><div><div class="font-medium">${n}</div><div class="text-xs text-slate-500">${BS(v*s.tasa)}${v<=0.0001?' · cuenta saldada':''}${porDe(n).length?' · 👤 '+porDe(n).join(', '):''}</div></div>
-        <div class="flex items-center gap-2"><b class=${v>0?'text-rose-600':'text-emerald-600'}>${USD(v)}</b><button class=${btn2} disabled=${v<=0} onClick=${()=>open(n)}>Abonar</button><button class=${btn2} onClick=${()=>{setHv(hv===n?null:n);setCf(null);setSx('')}}>Historial</button><button title="Eliminar cuenta" class=${btn2} onClick=${()=>{setDc(dc===n?null:n);setAb(null);setEd(null)}}>🗑️</button></div></div>
-        ${ab===n&&html`<div class="mt-2 grid grid-cols-2 md:grid-cols-3 gap-2 bg-slate-50 dark:bg-slate-900 rounded-lg p-3">
+  const [ver,setVer]=useState(null),[q,setQ]=useState(''),[atr,setAtr]=useState(false),[ult,setUlt]=useState(null),[txt,setTxt]=useState(null),[mas,setMas]=useState(false),[fav,setFav]=useState(false),[dvr,setDvr]=useState(null),[rn,setRn]=useState(''),[ncm,setNcm]=useState('');
+  const diasSin=x=>{const a=s.abonos.filter(y=>y.cliente===x).map(y=>y.fecha),c=s.ventas.filter(v=>v.pago==='Crédito'&&v.cliente===x).map(v=>v.fecha);const f=a.length?a.sort().pop():c.sort()[0];return f?Math.max(0,Math.round((new Date(today()+'T12:00:00')-new Date(f+'T12:00:00'))/864e5)):0};
+  const tarde=(x,v)=>v>0.0001&&diasSin(x)>=15;
+  const nAt=CL.filter(([x,v])=>tarde(x,v)).length,nFav=CL.filter(([x,v])=>v<-0.0001).length;
+  const filas=CL.filter(([x,v])=>normH(x).includes(normH(q))&&(fav?v<-0.0001:atr?tarde(x,v):(q?true:v>0.0001))).sort((a,b)=>b[1]-a[1]);
+  const chipC=on=>'rounded-full px-4 py-2.5 text-sm font-semibold border transition '+(on?'bg-indigo-600 text-white border-indigo-600 shadow-sm':'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-200');
+  const grande=btn+' w-full !py-3.5 !text-base',grande2=btn2+' w-full !py-3.5 !text-base';
+  const ver1=x=>{setVer(x);setUlt(null);setMas(false);cerrar();setDc(null);setCf(null);setSx('');setTxt(null);scrollTo(0,0)};
+  const estado=(x,v)=>'Hola '+x+', tu saldo en '+(s.cfg.tienda||'la tienda')+' es '+USD(v)+' ('+BS(v*s.tasa)+' a la tasa de hoy).\n\n'+movs(x).slice(0,10).map(m=>m.fecha+': '+(m.k==='a'?'abono −'+USD(m.d.usd):'fiado +'+USD(m.d.usd)+' '+m.d.nombre)).join('\n');
+  const caja=t=>html`<div class=${card+' space-y-2'}><pre class="whitespace-pre-wrap text-sm font-sans">${t}</pre><a class=${grande2+' block text-center'} href=${'https://wa.me/?text='+encodeURIComponent(t)} target="_blank" rel="noopener">Abrir en WhatsApp</a><button class="text-sm underline w-full py-2" onClick=${()=>setTxt(null)}>Cerrar</button></div>`;
+  if(ver===null||!(ver in s.clientes))return html`<div class="space-y-3">
+    <div class="rounded-2xl bg-indigo-600 text-white p-5"><div class="text-sm">Te deben en total</div><div class="text-4xl font-bold">${USD(tot)}</div><div class="text-sm">${BS(tot*s.tasa)} · ${Object.values(s.clientes).filter(v=>v>0.0001).length} clientas</div></div>
+    <input class=${inp+' !py-3 !text-base'} placeholder="Buscar clienta" aria-label="Buscar clienta" value=${q} onChange=${e=>setQ(e.target.value)}/>
+    <div class="flex flex-wrap gap-2"><button class=${chipC(!atr&&!fav&&fvA==='Todos')} onClick=${()=>{setAtr(false);setFav(false);setFv('Todos')}}>Todas</button><button class=${chipC(atr)} onClick=${()=>{setAtr(!atr);setFav(false)}}>Atrasadas (${nAt})</button>${nFav>0&&html`<button class=${chipC(fav)} onClick=${()=>{setFav(!fav);setAtr(false)}}>A favor (${nFav})</button>`}${aseCx.map(a=>html`<button key=${a} class=${chipC(fvA===a)} onClick=${()=>setFv(fvA===a?'Todos':a)}>${a}</button>`)}</div>
+    ${fvA!=='Todos'&&html`<p class="text-sm">Por cobrar de ${fvA}: <b>${USD(totF)}</b></p>`}
+    ${filas.map(([x,v])=>html`<button key=${x} class=${card+' w-full flex items-center gap-3 text-left'} onClick=${()=>ver1(x)}><span class="w-11 h-11 shrink-0 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">${x[0]}</span><span class="flex-1 min-w-0"><span class="block font-semibold">${x}</span><span class="block text-xs text-slate-500">${v<-0.0001?'Tiene saldo a favor':v<=0.0001?'Cuenta saldada':'Sin abonar hace '+diasSin(x)+' días'}${porDe(x).length?' · '+porDe(x).join(', '):''}</span>${tarde(x,v)&&html`<span class="block text-xs font-semibold text-rose-700">Atrasada</span>`}</span><span class="text-right"><b class=${'block text-lg '+(v<-0.0001?'text-emerald-700':'')}>${v<-0.0001?'A favor '+USD(-v):USD(v)}</b><span class="block text-xs text-slate-500">${BS(Math.abs(v)*s.tasa)}</span></span></button>`)}
+    ${!filas.length&&html`<p class="text-sm text-slate-500">No hay clientas con ese filtro.</p>`}
+    <div class="flex gap-2"><input class=${inp} placeholder="Nueva clienta" value=${nc} onChange=${e=>setNc(e.target.value)}/><button class=${btn2} onClick=${()=>{const x0=String(nc).replace(/\s+/g,' ').trim();if(!nombreOk(x0)){setNcm('Escribe el nombre de la clienta (con letras).');return}setNcm('');const ya=canon(s.clientes,x0);if(ya in s.clientes){setNc('');ver1(ya);return}up(c=>{c.clientes[x0]=0});setNc('');ver1(x0)}}>Agregar</button></div><${Msg} t=${ncm}/></div>`;
+  const n=ver,v=n2(s.clientes[n]),H=movs(n),pagado=H.filter(x=>x.k==='a').reduce((t,x)=>t+n2(x.d.usd)+n2(x.d.desc),0),fiado=H.filter(x=>x.k==='c').reduce((t,x)=>t+n2(x.d.usd),0);
+  let corre=v;const conSaldo=H.map(x=>{const r={...x,saldo:corre};corre+=x.k==='a'?n2(x.d.usd)+n2(x.d.desc):-n2(x.d.usd);return r});
+  const devsC=(s.devs||[]).filter(d=>d.cliente===n).map(d=>({k:'d',id:d.id,fecha:d.fecha,d})),ord=(a,b)=>a.fecha<b.fecha?1:a.fecha>b.fecha?-1:0,prendasL=[...conSaldo.filter(x=>x.k!=='a'),...devsC].sort(ord),abonosL=conSaldo.filter(x=>x.k==='a').sort(ord),conTodo=[...prendasL,...abonosL],totPr=sum(conSaldo.filter(x=>x.k!=='a').map(x=>({v:n2(x.d.usd)})),'v'),totDv=sum(devsC.map(x=>({v:n2(x.d.usd)})),'v'),totAb=sum(abonosL.map(x=>({v:n2(x.d.usd)+n2(x.d.desc)})),'v');
+  if(ult&&ult.cliente===n&&!ab){const a=s.abonos.find(x=>x.id===ult.id);if(a)return html`<div class="space-y-3"><div class=${card+' text-center !py-8'}><div class="text-emerald-700 font-bold">Abono guardado</div><div class="text-3xl font-bold mt-2">${a.moneda==='Bs'?BS(a.monto):USD(a.monto)}</div><div class="text-sm text-slate-500">${a.metodo} · equivale a ${a.moneda==='Bs'?USD(a.usd):BS(a.usd*s.tasa)}</div><div class="border-t border-dashed border-slate-300 mt-4 pt-3 text-sm text-slate-500">Nuevo saldo de ${n}</div><div class="text-2xl font-bold">${USD(v)}</div></div>
+    <button class=${grande} onClick=${()=>setTxt((s.cfg.tienda||'Tienda')+'\nRecibimos tu abono de '+(a.moneda==='Bs'?BS(a.monto):USD(a.monto))+' ('+a.metodo+').\nTu saldo ahora es '+USD(v)+'. ¡Gracias, '+n+'!')}>Comprobante para WhatsApp</button>${txt&&caja(txt)}
+    <button class=${grande2} onClick=${()=>{setUlt(null);setTxt(null)}}>Ver la cuenta</button><button class=${grande2} onClick=${()=>ver1(null)}>Volver a Cobrar</button><button class="w-full py-3 text-sm font-semibold text-rose-700" onClick=${()=>{delA(a);setUlt(null);setTxt(null)}}>Deshacer este abono</button></div>`}
+  return html`<div class="space-y-3">
+    <button class=${btn2+' !py-2.5'} onClick=${()=>ab?cerrar():ver1(null)}>‹ ${ab?'Volver a la cuenta':'Todas las clientas'}</button>
+    <div class=${card}><h2 class="font-semibold">${n}</h2>${v<-0.0001?html`<div class="text-sm text-emerald-700 font-semibold mt-1">Saldo a favor de la clienta</div><div class="text-4xl font-bold text-emerald-700">${USD(-v)}</div><div class="text-sm text-slate-500">${BS(-v*s.tasa)} · se descuenta de su próxima compra fiada</div>`:html`<div class="text-4xl font-bold mt-1">${USD(v)}</div><div class="text-sm text-slate-500">debe · ${BS(v*s.tasa)} a la tasa de hoy</div>`}${fiado>0&&html`<div><div class="h-2 rounded-full bg-slate-100 mt-3"><div class="h-2 rounded-full bg-emerald-600" style=${{width:Math.min(100,pagado/fiado*100)+'%'}}></div></div><div class="text-xs text-slate-500 mt-1">Ha pagado ${USD(pagado)} de ${USD(fiado)}</div></div>`}</div>
+    ${ab===n?html`<div class="mt-2 grid grid-cols-2 md:grid-cols-3 gap-2 bg-slate-50 dark:bg-slate-900 rounded-lg p-3">
           <div class="col-span-2 md:col-span-3 text-sm font-medium">${ed?'Editando abono':'Nuevo abono'}</div>
           <${F} l="Fecha del pago"><input type="date" class=${inp} value=${fa} onChange=${e=>{setFa(e.target.value);setTm('')}}/><//>
-          <${F} l="Forma de pago"><select class=${inp} value=${met} onChange=${e=>setMet(e.target.value)}><option>Efectivo $</option><option>Efectivo Bs</option><option>Pago Móvil Bs</option></select><//>
-          <${F} l=${'Monto en '+mon}><input type="number" min="0" step="any" class=${inp} value=${m} onChange=${e=>setM(e.target.value)}/><//>
+          <div class="col-span-2 md:col-span-3"><div class="text-xs font-semibold mb-1">¿Cómo paga?</div><div class="flex flex-wrap gap-2">${OFPG.map(o=>html`<button key=${o} class=${chipC(met===o)} onClick=${()=>{setMet(o);setM('')}}>${o}</button>`)}</div></div>
+          <div class="col-span-2 md:col-span-3"><${F} l=${'¿Cuánto paga? ('+mon+')'}><input type="number" inputmode="decimal" min="0" step="any" class=${inp+' !text-3xl font-bold !py-3'} value=${m} onChange=${e=>setM(e.target.value)}/><//><div class="flex gap-2 mt-2">${[['Todo',v],['La mitad',v/2],['$20',Math.min(20,v)]].map(([l,x])=>html`<button key=${l} class=${chipC(false)} onClick=${()=>setM(String(Math.round((mon==='$'?x:x*tz)*100)/100))}>${l}</button>`)}</div></div>
           ${pm&&html`<${F} l="N° de referencia"><input class=${inp} value=${ref} onChange=${e=>setRef(e.target.value)}/><//>`}
           ${mon==='Bs'&&html`<${F} l="Tasa de ese día (Bs/$)"><input type="number" min="0" step="any" class=${inp} value=${tm} onChange=${e=>setTm(e.target.value)} placeholder=${td.t}/><//>`}
           ${(()=>{const OL=ofertables(n);return OL.length>0&&html`<div class="col-span-2 md:col-span-3 rounded-lg border border-pink-200 dark:border-pink-900 p-2 text-sm space-y-1"><div class="text-xs font-medium text-pink-700 dark:text-pink-300">Ofertas disponibles pagando en ${met}</div>${OL.map(x=>html`<label key=${x.v.id} class="flex items-start gap-2"><input type="checkbox" class="mt-1" checked=${sel.includes(x.v.id)} onChange=${e=>setSel(e.target.checked?[...sel,x.v.id]:sel.filter(z=>z!==x.v.id))}/><span>${x.v.nombre} x${x.v.cant}: oferta ${USD(x.p.precio-(n2(x.p.precio)-n2(x.o.precio)))} c/u, descuenta <b>${USD(x.d)}</b>${x.o.cond?html` <span class="text-xs text-slate-500">(${x.o.cond})</span>`:''}</span></label>`)}</div>`})()}
           <div class="col-span-2 md:col-span-3 text-sm">Equivale a <b>${USD(usd)}</b>${(()=>{const d=sum(ofertables(n).filter(x=>sel.includes(x.v.id)).map(x=>({d:x.d})),'d');return d>0?html` · con oferta se descuentan <b>${USD(d)}</b> más de la deuda`:''})()}${mon==='Bs'&&html` · tasa ${tz} ${(td.ex||tm!=='')?html`<span class="text-slate-500">(del ${fa})</span>`:html`<span class="text-amber-600">(no hay tasa guardada para ${fa}; se usa la del ${td.f})</span>`}`}</div>
-          <${Msg} t=${err}/><div class="col-span-2 md:col-span-3 flex gap-2"><button class=${btn} onClick=${pay}>${ed?'Guardar cambios':'Cobrar'}</button><button class=${btn2} onClick=${cerrar}>Cancelar</button></div></div>`}
-        ${hv===n&&(()=>{const L=movs(n),pa=sum(L.filter(x=>x.k==='a').map(x=>x.d),'usd')+sum(L.filter(x=>x.k==='a').map(x=>x.d),'desc'),pc=sum(L.filter(x=>x.k==='c').map(x=>x.d),'usd');
-          return html`<div class="mt-2 bg-slate-50 dark:bg-slate-900 rounded-lg p-3">
-            <div class="text-xs text-slate-500 mb-1">Saldo previo / ajustes: ${USD(v+pa-pc)}</div>
-            ${L.map(x=>html`<div key=${x.id} class="flex flex-wrap items-center justify-between gap-2 text-sm border-t border-slate-200 dark:border-slate-700 py-1.5">
-              <span>${x.fecha} · ${x.k==='a'?html`Abono ${x.d.metodo}${x.d.ref?' #'+x.d.ref:''}${x.d.tasa?' · tasa '+x.d.tasa:''}${n2(x.d.desc)>0?' · oferta −'+USD(x.d.desc):''}${x.d.estatus==='Por Confirmar'?html` <span class="text-amber-600">· por confirmar</span>`:''}`:`Crédito: ${x.d.nombre} x${x.d.cant}`}</span>
-              <span class="flex items-center gap-2"><b class=${x.k==='a'?'text-emerald-600':'text-rose-600'}>${x.k==='a'?'−':'+'}${USD(x.d.usd)}</b>
-              ${x.k==='a'?html`<button title="Editar" class="px-1" onClick=${()=>editA(x.d)}>✏️</button><${Del} ask=${cf} set=${setCf} id=${x.id} on=${()=>delA(x.d)}/>`:''}</span></div>`)}
-            ${!L.length&&html`<p class="text-sm text-slate-500">Sin movimientos registrados.</p>`}
-            <p class="text-xs text-slate-500 mt-1">Las ventas a crédito se borran desde Vendidos.</p>
-            <div class="flex items-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-700"><${F} l="Corregir saldo ($)"><input type="number" step="any" class=${inp+' !w-28'} value=${sx} placeholder=${v.toFixed(2)} onChange=${e=>setSx(e.target.value)}/><//><button class=${btn2} onClick=${()=>{if(sx!==''){up(c=>{c.clientes[n]=Math.max(0,n2(sx))});setSx('')}}}>Guardar saldo</button></div>
-          </div>`})()}
-        ${dc===n&&html`<div class="mt-2 flex flex-col gap-2 bg-rose-50 dark:bg-slate-900 rounded-lg p-3 text-sm"><div>${v>0?'Este cliente aún debe '+USD(v)+'. ':''}¿Cómo quieres eliminar la cuenta de ${n}?</div>
-          <button class=${btn2+' text-left'} onClick=${()=>{up(c=>{c.ventas.filter(y=>y.pago==='Crédito'&&y.cliente===n).forEach(y=>{const z=c.productos.find(t=>t.id===y.pid);if(z)z.stock+=n2(y.cant)});c.ventas=c.ventas.filter(y=>!(y.pago==='Crédito'&&y.cliente===n));c.abonos=c.abonos.filter(y=>y.cliente!==n);delete c.clientes[n]});setDc(null)}}>↩️ Regresar prendas al inventario · se borran sus ventas y abonos y las prendas vuelven al catálogo</button>
+          <div class="col-span-2 md:col-span-3 flex justify-between rounded-xl border border-slate-200 bg-white dark:bg-slate-800 p-3"><span>Queda debiendo</span><b>${USD(Math.max(0,v+(ed?n2((s.abonos.find(a=>a.id===ed)||{}).usd):0)-usd))}</b></div><${Msg} t=${err}/><div class="col-span-2 md:col-span-3 flex gap-2"><button class=${btn} onClick=${pay}>${ed?'Guardar cambios':'Cobrar'}</button><button class=${btn2} onClick=${cerrar}>Cancelar</button></div></div>`:html`<div class="space-y-3">
+    <button class=${grande} disabled=${v<=0.0001} onClick=${()=>{setUlt(null);open(n)}}>${v<-0.0001?'Tiene saldo a favor':v<=0.0001?'Cuenta saldada':'Registrar abono'}</button>
+    <button class=${grande2} onClick=${()=>setTxt(estado(n,v))}>Estado de cuenta para WhatsApp</button>${txt&&caja(txt)}
+    <div class=${card}><h2 class="font-semibold mb-1">Movimientos</h2>${conTodo.map((x,i)=>html`${i===0&&prendasL.length>0&&html`<div class="text-xs font-semibold text-slate-500 mt-2">PRENDAS FIADAS · ${USD(totPr)}${totDv>0?' (devoluciones −'+USD(totDv)+')':''}</div>`}${i===prendasL.length&&abonosL.length>0&&html`<div class="text-xs font-semibold text-emerald-700 mt-4 border-t-2 border-slate-200 pt-2">ABONOS · −${USD(totAb)}</div>`}${x.k==='d'?html`<div key=${x.id} class="flex justify-between gap-3 text-sm border-t border-slate-100 dark:border-slate-700 py-2.5 bg-emerald-50"><span><b>Devolvió · ${x.d.nombre}${x.d.cant>1?' x'+x.d.cant:''}</b><span class="block text-xs text-slate-500">${x.fecha} · ya descontado de la deuda</span></span><b class="text-emerald-700 whitespace-nowrap">−${USD(x.d.usd)}</b></div>`:html`<div key=${x.id} class="flex justify-between gap-3 text-sm border-t border-slate-100 dark:border-slate-700 py-2.5"><span><b>${x.k==='a'?'Abono · '+x.d.metodo:'Fiado · '+x.d.nombre+(x.d.cant>1?' x'+x.d.cant:'')}</b><span class="block text-xs text-slate-500">${x.fecha}${x.d.ref?' · ref. '+x.d.ref:''}${x.k==='a'&&x.d.estatus==='Por Confirmar'?' · por confirmar':''}</span>${x.k==='a'&&html`<span class="block"><button class="text-xs underline py-1 pr-3" onClick=${()=>{setUlt(null);editA(x.d)}}>Editar</button><${Del} ask=${cf} set=${setCf} id=${x.id} on=${()=>delA(x.d)}/></span>`}${x.k==='c'&&html`<span class="block"><button class="text-sm font-semibold text-indigo-700 underline py-1" onClick=${()=>setDvr(dvr&&dvr.id===x.id?null:{id:x.id,cant:'1'})}>↩ Devolver prenda</button></span>`}${x.k==='c'&&dvr&&dvr.id===x.id&&html`<span class="block mt-2 rounded-lg bg-slate-50 dark:bg-slate-900 p-3 space-y-2 whitespace-normal"><span class="block text-sm">¿Cuántas unidades devolvió?${x.d.cant>1?' (compró '+x.d.cant+')':''}</span><input type="number" min="1" max=${x.d.cant} step="1" class=${inp+' !w-24'} value=${dvr.cant} onChange=${e=>setDvr({...dvr,cant:e.target.value})}/><span class="block text-xs text-slate-600">Se descuentan <b>${USD(x.d.usd/x.d.cant*Math.floor(n2(dvr.cant)))}</b> de lo que debe y la prenda vuelve al inventario. Queda anotado en la cuenta.</span><${Msg} t=${err}/><span class="flex gap-2"><button class=${btn} onClick=${()=>devolver(x.d,n2(dvr.cant))}>Confirmar devolución</button><button class=${btn2} onClick=${()=>{setDvr(null);setErr('')}}>Cancelar</button></span></span>`}</span><span class="text-right whitespace-nowrap"><b class=${x.k==='a'?'text-emerald-700':'text-rose-700'}>${x.k==='a'?'−':'+'}${USD(x.d.usd)}</b></span></div>`}`)}${H.length>0&&html`<div class="flex justify-between border-t-2 border-slate-300 mt-3 pt-3 font-bold"><span>${v<-0.0001?'Saldo a favor':'Debe ahora'}</span><span class=${v<-0.0001?'text-emerald-700':''}>${USD(Math.abs(v))}</span></div>`}${!H.length&&html`<p class="text-sm text-slate-500">Sin movimientos registrados.</p>`}</div>
+    <button class="w-full text-sm underline text-slate-500 py-2" onClick=${()=>setMas(!mas)}>Más opciones de la cuenta</button>
+    ${mas&&html`<div class=${card+' space-y-3'}><div class="flex items-end gap-2"><${F} l="Nuevo nombre de la clienta"><input class=${inp} value=${rn} placeholder=${n} onChange=${e=>setRn(e.target.value)}/><//><button class=${btn2} onClick=${()=>renombrar(n)}>Cambiar nombre</button></div><${Msg} t=${ncm}/><p class="text-xs text-slate-500">Si escribes el nombre de otra cuenta, las dos se unen.</p>
+    <div class="flex items-end gap-2"><${F} l="Corregir saldo ($; negativo = a favor)"><input type="number" step="any" class=${inp+' !w-32'} value=${sx} placeholder=${v.toFixed(2)} onChange=${e=>setSx(e.target.value)}/><//><button class=${btn2} onClick=${()=>{if(sx!==''){const nv=n2(sx);preguntar('Vas a cambiar el saldo de '+n+' de '+USD(v)+' a '+USD(nv)+'. Esto no deja un movimiento que lo explique. ¿Seguro?',()=>{up(c=>{c.clientes[n]=rd2(nv)});setSx('')})}}}>Guardar saldo</button></div><button class="text-sm font-semibold text-rose-700 py-2" onClick=${()=>setDc(n)}>Eliminar esta cuenta…</button>${dc===n&&html`<div class="mt-2 flex flex-col gap-2 bg-rose-50 dark:bg-slate-900 rounded-lg p-3 text-sm"><div>${v>0?'Este cliente aún debe '+USD(v)+'. ':''}¿Cómo quieres eliminar la cuenta de ${n}?</div>
+          <button class=${btn2+' text-left'} onClick=${()=>{up(c=>{c.ventas.filter(y=>y.pago==='Crédito'&&y.cliente===n).forEach(y=>{const z=c.productos.find(t=>t.id===y.pid);if(z)z.stock+=n2(y.cant)});c.ventas=c.ventas.filter(y=>!(y.pago==='Crédito'&&y.cliente===n));c.abonos=c.abonos.filter(y=>y.cliente!==n);delete c.clientes[n]});setDc(null)}}>↩️ Regresar TODAS sus prendas al inventario · se borran sus ventas${H.some(a=>a.k==='a')?' y TAMBIÉN sus abonos ('+USD(pagado)+' que ya pagó)':''}. Para devolver una sola prenda usa «Devolver prenda» en sus movimientos</button>
           <button class=${btn2+' text-left'} onClick=${()=>{up(c=>{const d=n2(c.clientes[n]);if(d>0.0001){c.perdidas=c.perdidas||[];c.perdidas.unshift({id:uid(),fecha:today(),cliente:n,usd:d,nota:'El cliente no pagó'})}delete c.clientes[n]});setDc(null)}}>💸 El cliente no pagó · se anota como pérdida${v>0.0001?' de '+USD(v):''} y las prendas no vuelven</button>
-          <button class="text-xs underline text-slate-500 self-start" onClick=${()=>setDc(null)}>Cancelar</button></div>`}
-      </div>`)}
-      <div class="flex gap-2 mt-3"><input class=${inp} placeholder="Nuevo cliente" value=${nc} onChange=${e=>setNc(e.target.value)}/><button class=${btn2} onClick=${()=>{const n=nc.trim();if(n&&!(n in s.clientes)){up(c=>{c.clientes[n]=0});setNc('')}}}>Agregar</button></div>
-    </div></div>`;
+          <button class="text-xs underline text-slate-500 self-start" onClick=${()=>setDc(null)}>Cancelar</button></div>`}</div>`}
+    </div>`}
+  </div>`;
 }
 
 const nr=x=>String(x==null?'':x).replace(/\D/g,'').replace(/^0+/,'');
@@ -780,7 +835,7 @@ function Tasas({s,up}){
   const fuente=s.cfg.fuenteT||'oficial';
   const act=async()=>{setBz(true);setTm(null);try{const r=await traerTasa(fuente);up(c=>{c.tasa=r.v;upT(c,today(),r.v);c.cfg.lastAuto=today()});setTm({t:'Tasa actualizada: Bs '+r.v+' por $.',ok:1})}catch(e){setTm({t:'No se pudo traer la tasa. Revisa tu conexión o escríbela a mano.'})}setBz(false)};
   const h=[...(s.tasas||[])].sort((a,b)=>a.fecha<b.fecha?1:-1);
-  const save=()=>{const t=n2(v);if(t<=0)return;up(c=>{upT(c,fd,t);if(fd===today())c.tasa=t});setV('')};
+  const save=()=>{const t=parseNum(v);if(t<=0){setTm({t:'Escribe la tasa (ejemplo 940,50).'});return}if(fd>today()){setTm({t:'La fecha no puede ser futura.'});return}const rf=tasaDe(s,fd).t;const ap=()=>{up(c=>{upT(c,fd,t);if(fd===today())c.tasa=t});setV('');setTm({t:'Tasa guardada.',ok:1})};if(rf>0&&(t>rf*1.25||t<rf/1.25))return preguntar('La tasa pasa de '+rf+' a '+t+'. Es un cambio muy grande. ¿Es correcta?',ap);ap()};
   return html`<div class="space-y-4">
     <div class=${card+' space-y-3'}><h2 class="font-semibold">Tasa automática</h2>
       <div class="flex flex-wrap items-end gap-2"><${F} l="Fuente"><select class=${inp} value=${fuente} onChange=${e=>up(c=>{c.cfg.fuenteT=e.target.value})}><option value="oficial">Oficial (BCV)</option><option value="paralelo">Paralelo</option></select><//><button class=${btn} disabled=${bz} onClick=${act}>${bz?'Consultando…':'Actualizar ahora'}</button></div>
@@ -788,15 +843,15 @@ function Tasas({s,up}){
       <${Msg} t=${tm&&tm.t} ok=${tm&&tm.ok}/>
       <p class="text-xs text-slate-500">Los datos vienen de DolarApi, un servicio público de internet. Compara con la tasa que usas, porque puede variar o fallar. Si falla, la app conserva la última tasa y puedes escribirla a mano abajo.</p></div>
     <div class=${card}><h2 class="font-semibold mb-3">Historial de tasa</h2>
-      <div class="flex flex-wrap items-end gap-2"><${F} l="Fecha"><input type="date" class=${inp} value=${fd} onChange=${e=>setFd(e.target.value)}/><//><${F} l="Tasa (Bs/$)"><input type="number" min="0" step="any" class=${inp} value=${v} onChange=${e=>setV(e.target.value)}/><//><button class=${btn} onClick=${save}>Guardar tasa</button></div>
+      <div class="flex flex-wrap items-end gap-2"><${F} l="Fecha"><input type="date" class=${inp} value=${fd} onChange=${e=>setFd(e.target.value)}/><//><${F} l="Tasa (Bs/$)"><input type="text" inputmode="decimal" class=${inp} value=${v} placeholder="940,50" onChange=${e=>setV(e.target.value)}/><//><button class=${btn} onClick=${save}>Guardar tasa</button></div>
       <p class="text-xs text-slate-500 mt-2">Cada venta y cada abono usa la tasa de su fecha. Si falta un día, se usa la última tasa anterior.</p></div>
-    <div class=${card}>${h.map(x=>html`<div key=${x.fecha} class="flex justify-between items-center text-sm border-t border-slate-100 dark:border-slate-700 py-1.5"><span>${x.fecha}${x.fecha===today()&&' (hoy)'}</span><span class="flex items-center gap-3"><b>${x.tasa} Bs/$</b><button class="text-xs text-slate-500" disabled=${h.length<=1} title="Quitar" onClick=${()=>up(c=>{c.tasas=c.tasas.filter(y=>y.fecha!==x.fecha)})}>✕</button></span></div>`)}</div></div>`;
+    <div class=${card}>${h.map(x=>html`<div key=${x.fecha} class="flex justify-between items-center text-sm border-t border-slate-100 dark:border-slate-700 py-1.5"><span>${x.fecha}${x.fecha===today()&&' (hoy)'}</span><span class="flex items-center gap-3"><b>${x.tasa} Bs/$</b><button class="text-sm underline text-slate-600 px-2" disabled=${h.length<=1} title="Quitar" onClick=${()=>preguntar('¿Quitar la tasa del '+x.fecha+'?',()=>up(c=>{c.tasas=c.tasas.filter(y=>y.fecha!==x.fecha)}))}>Quitar</button></span></div>`)}</div></div>`;
 }
 
 function Gastos({s,up}){
-  const [e,setE]=useState({fecha:today(),cat:CATS[0],desc:'',monto:'',moneda:'$'}),[cf,setCf]=useState(null);
+  const [e,setE]=useState({fecha:today(),cat:CATS[0],desc:'',monto:'',moneda:'$'}),[cf,setCf]=useState(null),[edG,setEdG]=useState(null),[eg,setEg]=useState('');
   const set=key=>ev=>setE({...e,[key]:ev.target.value});
-  const addE=()=>{const m=n2(e.monto);if(m<=0)return;up(c=>{c.egresos.unshift({id:uid(),fecha:e.fecha,cat:e.cat,desc:e.desc,monto:m,moneda:e.moneda,usd:e.moneda==='$'?m:m/tasaDe(c,e.fecha).t})});setE({...e,monto:'',desc:''})};
+  const addE=()=>{const m=parseNum(e.monto);if(m<=0){setEg('Escribe el monto.');return}if(e.fecha>today()){setEg('La fecha no puede ser futura.');return}setEg('');up(c=>{const o={id:edG||uid(),fecha:e.fecha,cat:e.cat,desc:e.desc,monto:m,moneda:e.moneda,usd:e.moneda==='$'?m:m/tasaDe(c,e.fecha).t};if(edG){const i=c.egresos.findIndex(y=>y.id===edG);if(i>=0)c.egresos[i]=o;else c.egresos.unshift(o)}else c.egresos.unshift(o)});setEdG(null);setE({...e,monto:'',desc:'',fecha:today()})};
   return html`<div class="mt-3 space-y-3">
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
       <${F} l="Fecha"><input type="date" class=${inp} value=${e.fecha} onChange=${set('fecha')}/><//>
@@ -804,8 +859,8 @@ function Gastos({s,up}){
       <${F} l="Detalle"><input class=${inp} value=${e.desc} onChange=${set('desc')}/><//>
       <${F} l="Monto"><input type="number" min="0" step="any" class=${inp} value=${e.monto} onChange=${set('monto')}/><//>
       <${F} l="Moneda"><select class=${inp} value=${e.moneda} onChange=${set('moneda')}><option>$</option><option>Bs</option></select><//></div>
-    <button class=${btn} onClick=${addE}>Guardar gasto</button>
-    <div>${s.egresos.map(x=>html`<div key=${x.id} class="flex justify-between items-center gap-2 text-sm border-t border-slate-100 dark:border-slate-700 py-1.5"><span>${x.fecha} · <b>${x.cat}</b> ${x.desc}</span><span class="flex items-center gap-2 whitespace-nowrap">${x.moneda==='Bs'?BS(x.monto):USD(x.monto)} <span class="text-slate-500">(${USD(x.usd)})</span><${Del} ask=${cf} set=${setCf} id=${x.id} on=${()=>{up(c=>{c.egresos=c.egresos.filter(y=>y.id!==x.id)});setCf(null)}}/></span></div>`)}
+    <div class="flex gap-2"><button class=${btn} onClick=${addE}>${edG?'Guardar cambios':'Guardar gasto'}</button>${edG&&html`<button class=${btn2} onClick=${()=>{setEdG(null);setE({...e,monto:'',desc:''})}}>Cancelar</button>`}</div><${Msg} t=${eg}/>
+    <div>${s.egresos.map(x=>html`<div key=${x.id} class="flex justify-between items-center gap-2 text-sm border-t border-slate-100 dark:border-slate-700 py-1.5"><span>${x.fecha} · <b>${x.cat}</b> ${x.desc}</span><span class="flex items-center gap-2 whitespace-nowrap">${x.moneda==='Bs'?BS(x.monto):USD(x.monto)} <span class="text-slate-500">(${USD(x.usd)})</span><button class="text-sm underline px-2" onClick=${()=>{setEdG(x.id);setE({fecha:x.fecha,cat:x.cat,desc:x.desc||'',monto:String(x.monto),moneda:x.moneda});setEg('');scrollTo(0,0)}}>✏️ Editar</button><${Del} ask=${cf} set=${setCf} id=${x.id} on=${()=>{up(c=>{c.egresos=c.egresos.filter(y=>y.id!==x.id)});setCf(null)}}/></span></div>`)}
       ${!s.egresos.length&&html`<p class="text-sm text-slate-500">Sin gastos registrados.</p>`}</div></div>`;
 }
 
@@ -865,7 +920,7 @@ function Respaldo({s,k,onLoad}){
       await dw.save({filename:nm+'.'+tipo,data});setMsg('✓ Listo')}catch(e){setMsg(e&&e.code==='declined'?'Cancelado.':'No se pudo generar el archivo. Revisa tu conexión e inténtalo de nuevo.')}};
   return html`<div class=${card}><h2 class="font-semibold">Respaldo de todos los movimientos</h2>
     <p class="text-xs text-slate-500 mt-1">Descarga todo lo registrado (resumen, inventario, ventas, abonos, banco, gastos y tasas) con los datos de este momento. Tus datos también se guardan solos en tu cuenta, en la nube.</p>
-    <div class="mt-2 flex flex-wrap gap-2 items-center"><button class=${btn} onClick=${()=>go('xlsx')}>📗 Excel</button><button class=${btn} onClick=${()=>go('pdf')}>📕 PDF</button><button class=${btn} onClick=${()=>go('docx')}>📘 Word</button><button class=${btn2} onClick=${()=>go('json')}>📦 Copia completa</button><label class=${btn2+' cursor-pointer'}>Cargar copia<input type="file" accept=".json" class="hidden" onChange=${e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.productos))throw 0;if(confirm('Esto reemplaza TODO lo registrado por el contenido de la copia. ¿Continuar?'))onLoad(norm(d))}catch(_){setMsg('Ese archivo no es una copia válida.')}};r.readAsText(f)}}/></label><span class="text-sm text-slate-500">${msg}</span></div></div>`;
+    <div class="mt-2 flex flex-wrap gap-2 items-center"><button class=${btn} onClick=${()=>go('xlsx')}>📗 Excel</button><button class=${btn} onClick=${()=>go('pdf')}>📕 PDF</button><button class=${btn} onClick=${()=>go('docx')}>📘 Word</button><button class=${btn2} onClick=${()=>go('json')}>📦 Copia completa</button><label class=${btn2+' cursor-pointer'}>Cargar copia<input type="file" accept=".json" class="hidden" onChange=${e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.productos))throw 0;const nd=norm(d);preguntar('Esto reemplaza TODO lo registrado por el contenido de la copia. ¿Continuar?',()=>onLoad(nd))}catch(_){setMsg('Ese archivo no es una copia válida.')}};r.readAsText(f)}}/></label><span class="text-sm text-slate-500">${msg}</span></div></div>`;
 }
 
 function Resumen({s,up,k}){
@@ -907,7 +962,7 @@ function Resumen({s,up,k}){
           <div class="col-span-2"><${Msg} t=${ivE}/></div>
           <div class="col-span-2 flex gap-2"><button class=${btn} onClick=${guardarInv}>${iv.id?'Guardar cambios':'Guardar inversión'}</button><button class=${btn2} onClick=${()=>{setIv(null);setIvE('')}}>Cancelar</button></div></div>`}
         ${(s.invs||[]).map(x=>{const bsM=x.moneda?x.moneda==='Bs':(x.pago==='Efectivo Bs'||x.pago==='Pago Móvil Bs');return html`<div key=${x.id} class="flex flex-wrap items-center justify-between gap-2 text-sm py-1.5 border-t border-slate-100 dark:border-slate-700 mt-2"><span>${x.fecha} · ${compraLab(x.pago)}${x.nota?html` <span class="text-xs text-slate-500">(${x.nota})</span>`:''}</span><span class="flex items-center gap-2"><b>${bsM?BS(x.bs!=null?x.bs:x.usd*tasaDe(s,x.fecha).t)+' ≈ '+USD(x.usd):USD(x.usd)}</b>${x.pago==='Crédito'&&html`<button class=${btn2+' !py-0.5 text-xs'} onClick=${()=>up(c=>{const m=(c.invs||[]).find(y=>y.id===x.id);if(m)m.pagada=!m.pagada})}>${x.pagada?'✓ Pagada':'Marcar pagada'}</button>`}
-          <button title="Editar" class=${btn2+' !py-0.5 text-xs'} onClick=${()=>editarInv(x)}>✏️</button>
+          <button title="Editar" class=${btn2+' !py-0.5 text-xs'} onClick=${()=>editarInv(x)}>✏️ Editar</button>
           ${ivD===x.id?html`<span class="text-xs">¿Eliminar? <button class="text-rose-600 font-semibold" onClick=${()=>{up(c=>{c.invs=(c.invs||[]).filter(y=>y.id!==x.id)});setIvD(null)}}>Sí</button> <button onClick=${()=>setIvD(null)}>No</button></span>`:html`<button class=${btn2+' !py-0.5 text-xs'} onClick=${()=>setIvD(x.id)}>🗑️</button>`}</span></div>`})}</div></div>
     <div class=${card}><h2 class="font-semibold">Ingresos</h2>
       ${sub('Ventas al contado')}${row('Efectivo $',USD(c.efUsd),{ind:1})}${row('Efectivo Bs',ub(c.efBs,c.efBsBs),{ind:1})}${row('Pago móvil confirmado',ub(c.pm,c.pmBs),{ind:1})}
@@ -938,10 +993,8 @@ function Resumen({s,up,k}){
           ${sub('Dinero')}${row('Invertido en mercancía',ud(I.total),{ind:1})}${row('Total vendido',ud(c.vendido),{ind:1})}${perd>0&&row('Pérdidas (clientes que no pagaron)','−'+ud(perd),{ind:1,c:'text-rose-600'})}${row('Cobrado',ud(k.cobrado),{ind:1})}${row('Por cobrar (cuentas)',ud(k.cxc),{ind:1,c:k.cxc>0?'text-amber-600':''})}${row('Ganancia sobre lo vendido',ud(c.vendido-c.costoVend),{ind:1,c:col(c.vendido-c.costoVend)})}
           ${sub('Ventas')}${row('Número de ventas',s.ventas.length,{ind:1})}${row('Venta promedio',s.ventas.length?ud(c.vendido/s.ventas.length):'—',{ind:1})}${row('Primera / última venta',fs.length?fs[0]+' · '+fs[fs.length-1]:'—',{ind:1})}${row('Modelos registrados',mods,{ind:1})}${row('Clientes con cuenta',Object.keys(s.clientes).length,{ind:1})}
           ${(s.perdidas||[]).length>0&&html`<div>${sub('Pérdidas por clientes que no pagaron')}${(s.perdidas||[]).map(x=>html`<div key=${x.id} class="flex justify-between items-center gap-2 text-sm py-1 pl-3"><span class="text-slate-500">${x.fecha} · ${x.cliente}</span><span class="flex items-center gap-2"><b class="text-rose-600">${USD(x.usd)}</b><button class="text-xs underline text-slate-500" onClick=${()=>up(c=>{c.perdidas=(c.perdidas||[]).filter(y=>y.id!==x.id);c.clientes[x.cliente]=n2(c.clientes[x.cliente])+n2(x.usd)})}>Revertir</button></span></div>`)}</div>`}${lista('Más vendidas',top)}${lista('Por categoría',porCat)}${lista('Por asesor',porAs)}</div>`})()}</div>
-    <${Respaldo} s=${s} k=${k} onLoad=${d=>up(c=>reemplaza(c,d))}/>
-    <${RespaldoNube} onLoad=${d=>up(c=>reemplaza(c,d))}/>
     <div class=${card}><button class="w-full flex justify-between text-left font-semibold" onClick=${()=>setGs(!gs)}><span>Gastos del negocio (alquiler, comida, transporte…)${k.gastos>0?' · '+ud(k.gastos):''}</span><span>${gs?'▲':'▼'}</span></button>${gs&&html`<${Gastos} s=${s} up=${up}/>`}</div>
-    ${rs?html`<div class="flex flex-wrap items-center gap-2 text-sm">Se borrará TODO lo registrado en esta cuenta, en todos tus dispositivos. Escribe <b>BORRAR</b> para confirmar: <input class=${inp+' !w-28'} value=${rsT} onChange=${e=>setRsT(e.target.value)}/> <button class=${btn} onClick=${()=>{if(rsT.trim().toUpperCase()!=='BORRAR')return;up(c=>{const cf=c.cfg;reemplaza(c,seed());if(cf)c.cfg=cf});setRs(false);setRsT('')}}>Sí, restablecer</button><button class=${btn2} onClick=${()=>setRs(false)}>Cancelar</button></div>`:html`<button class=${btn2} onClick=${()=>setRs(true)}>Borrar todo y empezar de cero</button>`}</div>`;
+</div>`;
 }
 
 let FOTOS={};let CATERR='';
@@ -977,7 +1030,7 @@ const authMsg=e=>{const c=(e&&e.code)||'';return({'auth/invalid-email':'El corre
 
 /* ---- Fusión de cambios hechos en varios dispositivos (sin perder ventas) ---- */
 const APPV=4; // versión de los datos: una app más vieja no puede pisar datos escritos por una más nueva
-const LISTAS=['productos','ventas','abonos','movs','banco','egresos','apartados','invs','perdidas'];
+const LISTAS=['productos','ventas','abonos','movs','banco','egresos','apartados','invs','perdidas','devs'];
 /* Lo borrado se registra de forma explícita (d.del = {id: marca de tiempo}). Un dispositivo nunca "adivina" borrados
    comparando versiones: si algo no está marcado como borrado, se conserva. Ninguna versión manda sobre otra por completo:
    cada dispositivo suma lo suyo a lo del otro. d.res = {id: marca} sirve para "resucitar" prendas al restaurar una copia. */
@@ -1159,7 +1212,7 @@ function useOfflineReady(){
   return o}
 const Chip=({c,user})=>{const {msg,code,pend}=c.st,off=c.st.off||!!user.offline;const ofr=useOfflineReady();
   const txt=off?(pend?'📴 Sin conexión · cambios por enviar':'📴 Sin conexión · puedes seguir trabajando'):msg==='saving'?'Enviando…':msg==='upd'?'🔄 Actualizado desde otro dispositivo':msg==='error'?(code==='newer-app'?'⚠️ Hay una versión más nueva de la app: actualízala':code==='permission-denied'?'⚠️ Firebase no permite guardar (revisa las reglas)':'⚠️ No se pudo enviar; se reintentará'):pend?'Guardado aquí · por enviar':'☁️ Sincronizado · v4';
-  return html`<div class="text-xs flex flex-wrap items-center gap-2"><span>👤 ${user.email}</span><span class="bg-white/20 rounded px-2 py-1">${txt}</span>${ofr&&html`<span class=${'rounded px-2 py-1 '+(ofr.ok?'bg-white/20':'bg-amber-300 text-slate-900')} title=${ofr.msg}>${ofr.ok?'📴 Lista sin internet ✓':'⚠️ '+ofr.msg}</span>`}${LASTSZ>800000&&html`<span class="bg-amber-300 text-slate-900 rounded px-2 py-1">⚠️ Datos cerca del límite de Firebase</span>`}${msg==='error'&&!off&&html`<button class="underline" onClick=${c.retry}>Reintentar</button>`}<button class="underline" onClick=${()=>fbAuth.signOut()}>Salir</button></div>`};
+  return html`<div class="text-xs flex flex-wrap items-center gap-2"><span class="max-w-[180px] truncate">👤 ${user.email}</span><span class="bg-slate-100 text-slate-700 rounded px-2 py-1">${txt}</span>${ofr&&html`<span class=${'rounded px-2 py-1 '+(ofr.ok?'bg-slate-100 text-slate-700':'bg-amber-100 text-amber-900')} title=${ofr.msg}>${ofr.ok?'📴 Lista sin internet ✓':'⚠️ '+ofr.msg}</span>`}${LASTSZ>800000&&html`<span class="bg-amber-100 text-amber-900 rounded px-2 py-1">⚠️ Datos cerca del límite de Firebase</span>`}${msg==='error'&&!off&&html`<button class="underline" onClick=${c.retry}>Reintentar</button>`}<button class="underline" onClick=${()=>fbAuth.signOut()}>Salir</button></div>`};
 
 /* ================= Apartados ================= */
 const guardarArchivo=async(filename,data)=>{
@@ -1173,7 +1226,7 @@ function Apartados({s,up}){
   const p=disp.find(x=>x.id===f.pid)||null;
   const words=normH(f.q).split(/\s+/).filter(Boolean);
   const gsz=x=>x.gid?disp.filter(y=>y.gid===x.gid):[x];
-  const matches=(()=>{const sg=new Set();return disp.filter(x=>words.every(w=>normH(lab(x)+' '+codDe(x)+' '+x.cat+' '+(x.sub||'')).includes(w))).filter(x=>{if(!x.gid)return true;if(sg.has(x.gid))return false;sg.add(x.gid);return true})})();
+  const matches=(()=>{const sg=new Set();return disp.filter(x=>words.every(w=>hit(w,normH(lab(x)+' '+codDe(x)+' '+x.cat+' '+(x.sub||'')+' '+(x.pub||''))))).filter(x=>{if(!x.gid)return true;if(sg.has(x.gid))return false;sg.add(x.gid);return true})})();
   const set=k=>e=>setF({...f,[k]:e.target.value});
   const cant=Math.floor(n2(f.cant));
   const add=()=>{
@@ -1181,6 +1234,7 @@ function Apartados({s,up}){
     if(cant<=0)return setErr('Indica la cantidad.');
     if(cant>p.stock)return setErr('Solo quedan '+p.stock+' unidades disponibles.');
     if(!f.cliente.trim())return setErr('Escribe el nombre de quien aparta.');
+    if(f.fecha>today())return setErr('La fecha no puede ser futura.');
     setErr('');
     up(x=>{const z=x.productos.find(y=>y.id===p.id);z.stock-=cant;x.apartados=x.apartados||[];
       x.apartados.unshift({id:uid(),fecha:f.fecha,pid:p.id,nombre:lab(p),cant,cliente:f.cliente.trim(),tel:f.tel.replace(/\D/g,''),nota:f.nota.trim(),precio:p.precio,por:String(f.por||'').trim()||VEND()})});
@@ -1330,7 +1384,7 @@ function ListaCfg({titulo,ayuda,k,def,campo,s,up}){
   const ren=n=>{const v=txt.trim();if(!v||v===n){setEd(null);return}if(L.some(x=>normH(x)===normH(v)&&x!==n))return setErr('Ya existe "'+v+'".');
     up(c=>{c.cfg[k]=(c.cfg[k]&&c.cfg[k].length?c.cfg[k]:def).map(x=>x===n?v:x);c.productos.forEach(p=>{if(p[campo]===n)p[campo]=v})});setEd(null);setErr('')};
   return html`<div><div class="text-sm font-medium">${titulo}</div><p class="text-xs text-slate-500 mb-2">${ayuda}</p>
-    <div class="flex flex-wrap gap-2">${L.map(n=>ed===n?html`<span key=${n} class="flex items-center gap-1"><input class=${inp+' !w-32 !py-1'} value=${txt} onChange=${e=>setTxt(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter')ren(n)}}/><button class=${btn2+' !py-1'} onClick=${()=>ren(n)}>OK</button></span>`:html`<span key=${n} class="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-slate-600 pl-3 pr-1 py-1 text-sm">${n}<span class="text-xs text-slate-400">${uso(n)}</span><button class="px-1 text-slate-400 hover:text-slate-700" title="Cambiar nombre" onClick=${()=>{setEd(n);setTxt(n);setErr('')}}>✏️</button><button class="px-1 text-slate-400 hover:text-rose-600" title="Quitar" onClick=${()=>quitar(n)}>✕</button></span>`)}</div>
+    <div class="flex flex-wrap gap-2">${L.map(n=>ed===n?html`<span key=${n} class="flex items-center gap-1"><input class=${inp+' !w-32 !py-1'} value=${txt} onChange=${e=>setTxt(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter')ren(n)}}/><button class=${btn2+' !py-1'} onClick=${()=>ren(n)}>OK</button></span>`:html`<span key=${n} class="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-slate-600 pl-3 pr-1 py-1 text-sm">${n}<span class="text-xs text-slate-400">${uso(n)}</span><button class="px-1 text-slate-400 hover:text-slate-700" title="Cambiar nombre" onClick=${()=>{setEd(n);setTxt(n);setErr('')}}>✏️ Editar</button><button class="px-1 text-slate-400 hover:text-rose-600" title="Quitar" onClick=${()=>quitar(n)}>✕</button></span>`)}</div>
     <div class="flex gap-2 mt-2"><input class=${inp+' !w-44'} value=${nv} onChange=${e=>setNv(e.target.value)} placeholder="Nueva…" onKeyDown=${e=>{if(e.key==='Enter')add()}}/><button class=${btn2} onClick=${add}>+ Agregar</button></div>
     <${Msg} t=${err}/></div>`}
 function Avisos({s}){
@@ -1413,10 +1467,27 @@ function Login(){
     <div class="text-center text-[11px] text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">Desarrollado por <a class="underline" href="https://pagina-six-gamma.vercel.app/" target="_blank" rel="noopener">Digital Workshop</a></div>
   </div></div>`;
 }
-
+function preguntar(t,si){const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:#0008;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<div style="background:#fff;color:#1b1718;border-radius:14px;padding:20px;max-width:340px"><p></p><button style="padding:12px 18px;border-radius:12px;background:#2563eb;color:#fff;margin-right:8px">Sí, continuar</button><button style="padding:12px 18px">Cancelar</button></div>';d.querySelector('p').textContent=t;const[y,n]=d.querySelectorAll('button');y.onclick=()=>{d.remove();si()};n.onclick=()=>d.remove();document.body.appendChild(d)}
+function Copias({s,up,k}){const [rs,setRs]=useState(false),[rsT,setRsT]=useState('');return html`<div class="space-y-4"><${Respaldo} s=${s} k=${k} onLoad=${d=>up(c=>reemplaza(c,d))}/><${RespaldoNube} onLoad=${d=>up(c=>reemplaza(c,d))}/><div class=${card+' space-y-2'}><h2 class="font-semibold">Zona delicada</h2>${rs?html`<div class="flex flex-wrap items-center gap-2 text-sm">Se borrará TODO lo registrado en esta cuenta, en todos tus dispositivos. Escribe <b>BORRAR</b> para confirmar: <input class=${inp+' !w-28'} value=${rsT} onChange=${e=>setRsT(e.target.value)}/> <button class=${btn} onClick=${()=>{if(rsT.trim().toUpperCase()!=='BORRAR')return;up(c=>{const cf=c.cfg;reemplaza(c,seed());if(cf)c.cfg=cf});setRs(false);setRsT('')}}>Sí, restablecer</button><button class=${btn2} onClick=${()=>setRs(false)}>Cancelar</button></div>`:html`<button class=${btn2} onClick=${()=>setRs(true)}>Borrar todo y empezar de cero</button>`}<button class=${btn2} onClick=${()=>window.__demo.reiniciar()}>Restaurar los datos de ejemplo</button></div></div>`}
+function Grupo({s,up,k,items}){const [i,setI]=useState(0);const V=items[i][1];return html`<div class="space-y-3"><div class="flex gap-2">${items.map(([n],x)=>html`<button key=${n} class=${'rounded-full px-4 py-2.5 text-sm font-semibold border '+(i===x?'bg-indigo-600 text-white border-indigo-600 shadow-sm':'border-slate-300 bg-white text-slate-700')} onClick=${()=>setI(x)}>${n}${n==='Apartados'?' ('+s.apartados.length+')':''}</button>`)}</div><${V} s=${s} up=${up} k=${k}/></div>`}
+function Ayuda(){const T=[
+['Vender una prenda','Vender → busca la prenda → elige quién vende → toca «Registrar venta». Sale un mensaje verde y puedes deshacer la venta ahí mismo.'],
+['Fiar (vender a crédito)','En Vender elige la forma de pago «Crédito» y escribe el nombre de la clienta. Si ya existe, se usa su misma cuenta.'],
+['Cobrar un abono','Cobrar → toca a la clienta → «Registrar abono» → elige cómo paga y cuánto. Al final sale un comprobante para enviarle por WhatsApp.'],
+['Una clienta devolvió una prenda','Cobrar → toca a la clienta → busca la prenda en «Movimientos» → «Devolver prenda». La deuda baja y la prenda vuelve al inventario. Si ya había pagado de más, queda con saldo a favor.'],
+['Me equivoqué en una venta','Historial → busca la venta → «Editar» o «Borrar». Al borrar, la prenda vuelve al inventario.'],
+['Me equivoqué al cargar inventario','Inventario → Historial → busca la entrada → «Editar» o «Borrar».'],
+['Anoté mal un gasto','Resumen → Gastos del negocio → «Editar» al lado del gasto.'],
+['Cambiar el nombre de una clienta o unir dos cuentas','Cobrar → clienta → «Más opciones de la cuenta» → «Cambiar nombre». Si escribes el nombre de otra cuenta, las dos se unen.'],
+['Tasa del día','Escríbela arriba, en la barra oscura, y toca fuera o Enter. Puedes usar coma (940,50). Si el cambio es muy grande, la app te pregunta.'],
+['Copia de seguridad','Más → Copias y ajustes → «Copia completa». Hazla de vez en cuando; las copias automáticas están en el mismo lugar.']];
+return html`<div class="space-y-2">${T.map(([t,d])=>html`<details key=${t} class=${card}><summary class="font-semibold cursor-pointer py-1">${t}</summary><p class="text-sm mt-2">${d}</p></details>`)}</div>`}
+function Menu({s,up,k}){const [v,setV]=useState(()=>{const a=window.__ayuda;window.__ayuda=0;return a?0:null});const L=[['Ayuda: cómo se hace cada cosa','Pasos sencillos para vender, cobrar, devolver y corregir',Ayuda],['Catálogo para clientas','Compartir, ver visitas y enviar avisos',Catalogo],['Tasa del día','Oficial, paralelo o escrita a mano',Tasas],['Pagos móviles y banco','Confirmar pagos y cargar estado de cuenta',Banco],['Copias y ajustes','Descargar, recuperar y borrar',Copias]];if(v!==null){const V=L[v][2];return html`<div class="space-y-3"><button class=${btn2+' !py-2.5'} onClick=${()=>setV(null)}>‹ Más</button><${V} s=${s} up=${up} k=${k}/></div>`}return html`<div class="space-y-3">${L.map(([t,d],x)=>html`<button key=${t} class=${card+' w-full flex justify-between items-center text-left'} onClick=${()=>{setV(x);scrollTo(0,0)}}><span><b class="block">${t}</b><span class="block text-sm text-slate-500">${d}</span></span><span>›</span></button>`)}</div>`}
+const Vender=p=>html`<${Grupo} ...${p} items=${[['Venta',Ventas],['Apartados',Apartados]]}/>`;
+const Informes=p=>html`<${Grupo} ...${p} items=${[['Resumen',Resumen],['Ventas anteriores',Vendidos]]}/>`;
 function App(){
   const [user,setUser]=useState(undefined),[s,setS]=useState(()=>norm(seed())),[tab,setTab]=useState(0);
-  const [slow,setSlow]=useState(false),[newV,setNewV]=useState(false);
+  const [slow,setSlow]=useState(false),[newV,setNewV]=useState(false),[nk,setNk]=useState(0);
   useEffect(()=>{if(!('serviceWorker' in navigator))return;const had=!!navigator.serviceWorker.controller;const f=()=>{if(had)setNewV(true)};navigator.serviceWorker.addEventListener('controllerchange',f);return()=>navigator.serviceWorker.removeEventListener('controllerchange',f)},[]);
   useEffect(()=>{if(!fbAuth){setUser(null);return}
     let done=false,tm=null;
@@ -1447,26 +1518,20 @@ function App(){
   useEffect(()=>{if(!user||!cloud.loaded||!s.cfg.autoT||s.cfg.lastAuto===today())return;let dead=false;
     traerTasa(s.cfg.fuenteT||'oficial').then(r=>{if(!dead)up(c=>{c.tasa=r.v;upT(c,today(),r.v);c.cfg.lastAuto=today()})}).catch(()=>{});
     return()=>{dead=true}},[user&&user.uid,cloud.loaded,s.cfg.autoT,s.cfg.lastAuto]);
-  useEffect(()=>{if(!user||!cloud.loaded||!/[?&]compartido=1/.test(location.search))return;let dead=false;(async()=>{try{const ch=await caches.open('compartido'),ks=await ch.keys(),ds=[];for(const k of ks){const r=await ch.match(k);if(r&&ds.length<6)ds.push(await compress(await r.blob()));await ch.delete(k)}if(dead)return;history.replaceState(null,'',location.pathname);if(ds.length){window.__COMP=ds;setTab(2)}}catch(e){}})();return()=>{dead=true}},[user&&user.uid,cloud.loaded]);
+  useEffect(()=>{if(!user||!cloud.loaded||!/[?&]compartido=1/.test(location.search))return;let dead=false;(async()=>{try{const ch=await caches.open('compartido'),ks=await ch.keys(),ds=[];for(const k of ks){const r=await ch.match(k);if(r&&ds.length<6)ds.push(await compress(await r.blob()));await ch.delete(k)}if(dead)return;history.replaceState(null,'',location.pathname);if(ds.length){window.__COMP=ds;setTab(1)}}catch(e){}})();return()=>{dead=true}},[user&&user.uid,cloud.loaded]);
   if(fbErr)return html`<div class="p-6 text-sm text-rose-600">No se pudo cargar Firebase. Revisa tu conexión a internet y recarga. (${fbErr})</div>`;
   if(user===undefined)return html`<div class="min-h-screen flex flex-col items-center justify-center gap-2 text-slate-500 text-center px-6"><div>Cargando…</div>${slow&&html`<p class="text-xs max-w-xs">Está tardando. Si no tienes internet, abre la app con conexión al menos una vez en este teléfono e inicia sesión; después podrás usarla sin conexión.</p>`}</div>`;
   if(!user)return html`<${Login}/>`;
   if(!cloud.loaded)return html`<div class="min-h-screen flex flex-col items-center justify-center gap-3 text-slate-500 text-center px-6"><div class="w-8 h-8 rounded-full border-2 border-slate-300 border-t-indigo-600 animate-spin"></div>${cloud.st.needNet?html`<div class="max-w-xs text-sm">Para cargar tus datos por primera vez en este dispositivo necesitas internet.<div class="mt-3"><button class=${btn} onClick=${()=>location.reload()}>Reintentar</button></div></div>`:html`<div class="text-sm">Cargando tus datos…</div>`}</div>`;
-  const V=[Ventas,Apartados,Inventario,Vendidos,CXC,Banco,Tasas,Resumen,Catalogo][tab];
+  const V=[Vender,Inventario,Vendidos,CXC,Resumen,Menu][tab];
   return html`<div class="min-h-screen text-slate-800 dark:text-slate-100">
-    <header class="sticky top-0 z-10 bg-slate-900 dark:bg-slate-950 text-white border-b border-slate-800" style=${{paddingTop:'env(safe-area-inset-top, 0px)'}}>
-      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2 font-serif text-lg tracking-wide"><${Mark} c="w-5 h-5 text-indigo-300"/>${s.cfg.tienda||'Mi tienda'}</div>
-        <label class="flex items-center gap-2 text-sm">Tasa del día
-          <input type="number" step="any" class="w-24 rounded-md px-2 py-1 text-slate-900 text-right font-semibold" value=${s.tasa} onChange=${e=>up(c=>{const t=n2(e.target.value);if(t>0){c.tasa=t;upT(c,today(),t)}})}/> Bs/$</label>
-        <${Chip} c=${cloud} user=${user}/>
-        <div class="text-xs text-slate-400">Por cobrar ${USD(k.cxc)} · Mercancía ${USD(k.merc.costo)}</div>
-      </div></header>
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200">      <div class="max-w-4xl mx-auto px-4 py-2.5 flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm"><${Mark} c="w-6 h-6"/></div><div class="min-w-0 flex-1"><div class="font-bold text-base truncate leading-tight text-slate-900">${s.cfg.tienda||'Mi tienda'}</div><div class="text-xs text-slate-500 leading-tight mt-0.5"><button class="underline" onClick=${()=>{window.__ayuda=1;setTab(5);setNk(nk+1);scrollTo(0,0)}}>Ayuda: cómo se hace cada cosa</button></div></div>
+      <label class="flex flex-col text-[10px] font-bold uppercase tracking-wider text-slate-500 gap-0.5">Tasa Bs/$ <input key=${s.tasa} type="text" inputmode="decimal" class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-2 text-slate-900 text-right font-bold text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" style=${{minHeight:'44px'}} defaultValue=${s.tasa} onKeyDown=${e=>{if(e.key==='Enter')e.target.blur()}} onBlur=${e=>{const el=e.target,t=parseNum(el.value);if(!(t>0)){el.value=s.tasa;return}if(t===s.tasa)return;const ap=()=>up(c=>{c.tasa=t;upT(c,today(),t)});if(s.tasa>0&&(t>s.tasa*1.25||t<s.tasa/1.25)){preguntar('La tasa pasa de '+s.tasa+' a '+t+'. Es un cambio muy grande. ¿Es correcta?',ap);el.value=s.tasa;return}ap()}}/></label></div><div class="max-w-4xl mx-auto px-4 pb-2"><${Chip} c=${cloud} user=${user}/></div></header>
     ${newV&&html`<div class="bg-indigo-600 text-white text-sm text-center px-4 py-2">🔄 Hay una versión nueva de la app. <button class="underline font-semibold" onClick=${()=>location.reload()}>Actualizar ahora</button></div>`}
-    <main class="max-w-5xl mx-auto px-4 py-4 pb-24"><${V} s=${s} up=${up} k=${k}/><div class="text-center text-[11px] text-slate-400 mt-8">Desarrollado por <a class="underline" href="https://pagina-six-gamma.vercel.app/" target="_blank" rel="noopener">Digital Workshop</a></div></main>
-    <nav class="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800" style=${{paddingBottom:'env(safe-area-inset-bottom, 0px)'}}>
-      <div class="max-w-5xl mx-auto flex overflow-x-auto">${TABS.map(([n,i],x)=>html`<button key=${n} onClick=${()=>setTab(x)} class=${'flex-1 min-w-[62px] py-2.5 text-[11px] flex flex-col items-center gap-0.5 transition-colors '+(tab===x?'text-indigo-600 dark:text-indigo-300 font-semibold':'text-slate-500')}><span class="relative"><${Ico} d=${i}/>${n==='Apartados'&&(s.apartados||[]).length>0&&html`<span class="absolute -top-1 -right-3 bg-indigo-600 text-white rounded-full text-[9px] px-1">${s.apartados.length}</span>`}</span>${n}</button>`)}</div></nav></div>`;
+    <main class="max-w-4xl mx-auto px-4 py-4 pb-28"><h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">${['Vender','Inventario','Historial de ventas','Cobrar','Resumen del negocio','Más opciones'][tab]}</h1><${V} key=${tab+'-'+nk} s=${s} up=${up} k=${k}/><div class="text-center text-[11px] text-slate-400 mt-8">Desarrollado por <a class="underline" href="https://pagina-six-gamma.vercel.app/" target="_blank" rel="noopener">Digital Workshop</a></div></main>
+    <nav class="fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur border-t border-slate-200" style=${{paddingBottom:'env(safe-area-inset-bottom, 0px)'}}><div class="max-w-4xl mx-auto flex">${[['Vender',0],['Inventario',2],['Historial',3],['Cobrar',4],['Resumen',7],['Más',8]].map(([n,i],x)=>html`<button key=${n} onClick=${()=>{setTab(x);setNk(nk+1);scrollTo(0,0)}} class=${'flex-1 pt-1.5 pb-1 text-[11px] flex flex-col items-center gap-0.5 transition-colors '+(tab===x?'text-indigo-700 font-bold':'text-slate-500')}><span class=${'px-4 py-1 rounded-full transition-colors '+(tab===x?'bg-indigo-100':'')}><${Ico} d=${TABS[i][1]}/></span>${n}</button>`)}</div></nav></div>`;
 }
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
 </script></body></html>
