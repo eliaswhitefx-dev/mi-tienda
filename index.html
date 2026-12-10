@@ -8,7 +8,7 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <script src="config.js"></script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+<script>window.BUILD='v15';if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -1488,7 +1488,7 @@ const Informes=p=>html`<${Grupo} ...${p} items=${[['Resumen',Resumen],['Ventas a
 function App(){
   const [user,setUser]=useState(undefined),[s,setS]=useState(()=>norm(seed())),[tab,setTab]=useState(0);
   const [slow,setSlow]=useState(false),[newV,setNewV]=useState(false),[nk,setNk]=useState(0);
-  useEffect(()=>{if(!('serviceWorker' in navigator))return;const had=!!navigator.serviceWorker.controller;const f=()=>{if(had)setNewV(true)};navigator.serviceWorker.addEventListener('controllerchange',f);return()=>navigator.serviceWorker.removeEventListener('controllerchange',f)},[]);
+  useEffect(()=>{if(!('serviceWorker' in navigator))return;const had=!!navigator.serviceWorker.controller;const f=()=>{if(!had)return;fetch('index.html',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/window\.BUILD='([^']+)'/);if(m&&m[1]!==window.BUILD)setNewV(true)}).catch(()=>{})};navigator.serviceWorker.addEventListener('controllerchange',f);return()=>navigator.serviceWorker.removeEventListener('controllerchange',f)},[]);
   useEffect(()=>{if(!fbAuth){setUser(null);return}
     let done=false,tm=null;
     const unsub=fbAuth.onAuthStateChanged(u=>{done=true;clearTimeout(tm);
