@@ -8,7 +8,7 @@
 
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <script src="config.js"></script>
-<script>window.BUILD='v16';if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
+<script>window.BUILD='v17';if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -88,6 +88,14 @@ const ventaCalc=(s,p,pago,cant,montoUsd,fecha)=>{const pr=p?p.precio:0,d=descEfU
 function seed(){
   return{v:2,tasa:813,tasas:[{fecha:today(),tasa:813}],cfg:{descEf:3,tipoEf:'$',tienda:'Mi tienda',eslogan:'',bienvenida:'',destacado:'',destRef:''},capital:0,productos:[],ventas:[],abonos:[],movs:[],banco:[],egresos:[],apartados:[],invs:[],clientes:{},del:{},res:{},gen:0};
 }
+/* ---- Cuentas que solo cambian en mayúsculas (o espacios) son la misma clienta: se unen solas ---- */
+const claveCli=n=>String(n||'').replace(/\s+/g,' ').trim().toLocaleLowerCase('es');
+const mapaCli=(...ds)=>{const g={},nota=x=>(x.match(/(^|\s)\p{Lu}/gu)||[]).length,may=x=>(x.match(/\p{Lu}/gu)||[]).length;
+  ds.forEach(d=>Object.keys((d&&d.clientes)||{}).forEach(n=>{(g[claveCli(n)]=g[claveCli(n)]||new Set()).add(n)}));
+  const m={};Object.keys(g).forEach(k=>{m[k]=[...g[k]].sort((a,b)=>nota(b)-nota(a)||may(a)-may(b)||(a<b?-1:a>b?1:0))[0].replace(/\s+/g,' ').trim()});return m};
+const unirCli=(d,m)=>{if(!d||!d.clientes)return d;m=m||mapaCli(d);const C={};
+  Object.keys(d.clientes).forEach(n=>{const x=m[claveCli(n)]||n;C[x]=x in C?Math.round((C[x]+(+d.clientes[n]||0))*100)/100:d.clientes[n]});d.clientes=C;
+  ['ventas','abonos','perdidas','devs','apartados'].forEach(k=>(d[k]||[]).forEach(r=>{const x=r.cliente&&m[claveCli(r.cliente)];if(x&&x!==r.cliente)r.cliente=x}));return d};
 const norm=d=>{
   if(!d.tasas)d.tasas=[{fecha:today(),tasa:d.tasa}];
   if(!d.banco)d.banco=[];
@@ -112,7 +120,7 @@ const norm=d=>{
       const ini=p.stock+ven+sal-ent;
       if(ini>0.0001)d.movs.push({id:uid(),fecha:today(),pid:p.id,nombre:lab(p),tipo:'Entrada',cant:ini,costo:p.costo,usd:ini*p.costo,pago:'Efectivo $',nota:'Inventario inicial',ini:true})});
     d.v=2}
-  return d};
+  return unirCli(d)};
 const load=()=>{try{const x=localStorage.getItem(KEY);if(x)return norm(JSON.parse(x))}catch(e){}return norm(seed())};
 
 function calc(s){
@@ -626,6 +634,8 @@ function CXC({s,up}){
       const p=c.productos.find(y=>y.id===x.pid);if(p)p.stock=n2(p.stock)-x.cant;
       c.clientes[x.cliente]=rd2(n2(c.clientes[x.cliente])+x.usd);
       c.devs=c.devs.filter(y=>y.id!==x.id)}))};
+  const unir=(de,a)=>preguntar('¿Unir la cuenta de '+de+' con la de '+a+'? Quedará una sola, con el nombre '+a+', y el saldo será '+USD(rd2(n2(s.clientes[a])+n2(s.clientes[de])))+'.',()=>{
+    up(c=>{['ventas','abonos','perdidas','devs','apartados'].forEach(k=>(c[k]||[]).forEach(r=>{if(r.cliente===de)r.cliente=a}));c.clientes[a]=rd2(n2(c.clientes[a])+n2(c.clientes[de]));delete c.clientes[de]});setUn(null)});
   const renombrar=n=>{const nn=canon(s.clientes,rn);if(!nombreOk(nn))return setNcm('Escribe el nombre nuevo (con letras).');if(nn===n)return setNcm('Ese ya es su nombre.');setNcm('');
     preguntar(nn in s.clientes?('Ya existe una cuenta llamada '+nn+'. Se unirán las dos cuentas y se sumarán sus saldos. ¿Continuar?'):('¿Cambiar el nombre de '+n+' a '+nn+'?'),()=>{
       up(c=>{c.ventas.forEach(v=>{if(v.cliente===n)v.cliente=nn});c.abonos.forEach(a=>{if(a.cliente===n)a.cliente=nn});(c.perdidas||[]).forEach(a=>{if(a.cliente===n)a.cliente=nn});(c.devs||[]).forEach(a=>{if(a.cliente===n)a.cliente=nn});c.clientes[nn]=rd2(n2(c.clientes[nn])+n2(c.clientes[n]));delete c.clientes[n]});
@@ -640,14 +650,14 @@ function CXC({s,up}){
   const fvA=aseCx.includes(fv)?fv:'Todos';
   const CL=Object.entries(s.clientes).filter(([n])=>fvA==='Todos'||porDe(n).includes(fvA));
   const totF=sum(CL.map(([,v])=>({v})),'v');
-  const [ver,setVer]=useState(null),[q,setQ]=useState(''),[atr,setAtr]=useState(false),[ult,setUlt]=useState(null),[txt,setTxt]=useState(null),[mas,setMas]=useState(false),[fav,setFav]=useState(false),[dvr,setDvr]=useState(null),[rn,setRn]=useState(''),[ncm,setNcm]=useState('');
+  const [ver,setVer]=useState(null),[q,setQ]=useState(''),[atr,setAtr]=useState(false),[ult,setUlt]=useState(null),[txt,setTxt]=useState(null),[mas,setMas]=useState(false),[fav,setFav]=useState(false),[dvr,setDvr]=useState(null),[rn,setRn]=useState(''),[un,setUn]=useState(null),[uab,setUab]=useState(false),[ncm,setNcm]=useState('');
   const diasSin=x=>{const a=s.abonos.filter(y=>y.cliente===x).map(y=>y.fecha),c=s.ventas.filter(v=>v.pago==='Crédito'&&v.cliente===x&&v.cant>0).map(v=>v.fecha);const f=a.length?a.sort().pop():c.sort()[0];return f?Math.max(0,Math.round((new Date(today()+'T12:00:00')-new Date(f+'T12:00:00'))/864e5)):0};
   const tarde=(x,v)=>v>0.0001&&diasSin(x)>=15;
   const nAt=CL.filter(([x,v])=>tarde(x,v)).length,nFav=CL.filter(([x,v])=>v<-0.0001).length;
   const filas=CL.filter(([x,v])=>normH(x).includes(normH(q))&&(fav?v<-0.0001:atr?tarde(x,v):(q?true:v>0.0001))).sort((a,b)=>b[1]-a[1]);
   const chipC=on=>'rounded-full px-4 py-2.5 text-sm font-semibold border transition '+(on?'bg-indigo-600 text-white border-indigo-600 shadow-sm':'border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-200');
   const grande=btn+' w-full !py-3.5 !text-base',grande2=btn2+' w-full !py-3.5 !text-base';
-  const ver1=x=>{setVer(x);setUlt(null);setMas(false);cerrar();setDc(null);setCf(null);setSx('');setTxt(null);scrollTo(0,0)};
+  const ver1=x=>{setUn(null);setVer(x);setUlt(null);setMas(false);cerrar();setDc(null);setCf(null);setSx('');setTxt(null);scrollTo(0,0)};
   const estado=(x,v)=>'Hola '+x+', tu saldo en '+(s.cfg.tienda||'la tienda')+' es '+USD(v)+' ('+BS(v*s.tasa)+' a la tasa de hoy).\n\n'+movs(x).slice(0,10).map(m=>m.fecha+': '+(m.k==='a'?'abono −'+USD(m.d.usd):'fiado +'+USD(m.d.usd)+' '+m.d.nombre+(devsDe(s,m.id).length?(m.d.cant>0?' (devolvió '+(origDe(s,m.d).cant-m.d.cant)+' de '+origDe(s,m.d).cant+')':' (devuelta)'):''))).join('\n');
   const caja=t=>html`<div class=${card+' space-y-2'}><pre class="whitespace-pre-wrap text-sm font-sans">${t}</pre><a class=${grande2+' block text-center'} href=${'https://wa.me/?text='+encodeURIComponent(t)} target="_blank" rel="noopener">Abrir en WhatsApp</a><button class="text-sm underline w-full py-2" onClick=${()=>setTxt(null)}>Cerrar</button></div>`;
   if(ver===null||!(ver in s.clientes))return html`<div class="space-y-3">
@@ -679,6 +689,7 @@ function CXC({s,up}){
           <div class="col-span-2 md:col-span-3 flex justify-between rounded-xl border border-slate-200 bg-white dark:bg-slate-800 p-3"><span>Queda debiendo</span><b>${USD(Math.max(0,v+(ed?n2((s.abonos.find(a=>a.id===ed)||{}).usd):0)-usd))}</b></div><${Msg} t=${err}/><div class="col-span-2 md:col-span-3 flex gap-2"><button class=${btn} onClick=${pay}>${ed?'Guardar cambios':'Cobrar'}</button><button class=${btn2} onClick=${cerrar}>Cancelar</button></div></div>`:html`<div class="space-y-3">
     <button class=${grande} disabled=${v<=0.0001} onClick=${()=>{setUlt(null);open(n)}}>${v<-0.0001?'Tiene saldo a favor':v<=0.0001?'Cuenta saldada':'Registrar abono'}</button>
     <button class=${grande2} onClick=${()=>setTxt(estado(n,v))}>Estado de cuenta para WhatsApp</button>${txt&&caja(txt)}
+    ${un===null?html`<button class="w-full text-sm font-semibold text-indigo-700 py-2" onClick=${()=>{setUab(false);setUn('')}}>🔗 Unir con otra cuenta</button>`:html`<div class=${card+' space-y-2'}><div class="flex justify-between items-center gap-2"><span class="text-sm font-semibold">¿Cuál cuenta es también de ${n}?</span><button class="text-sm underline text-slate-500 py-1" onClick=${()=>setUn(null)}>Cancelar</button></div><input class=${inp} placeholder="Buscar nombre" aria-label="Buscar cuenta para unir" value=${un} onFocus=${()=>setUab(true)} onClick=${()=>setUab(true)} onChange=${e=>setUn(e.target.value)}/>${uab&&html`<div class="max-h-60 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700">${Object.entries(s.clientes).filter(([x])=>x!==n&&normH(x).includes(normH(un))).sort((a,b)=>a[0].localeCompare(b[0],'es')).map(([x,y])=>html`<button key=${x} class="w-full flex justify-between gap-2 text-left text-sm py-3" onClick=${()=>unir(x,n)}><span>${x}</span><span class="text-slate-500">${y<-0.0001?'A favor '+USD(-y):'Debe '+USD(y)}</span></button>`)}</div>`}</div>`}
     <div class=${card}><h2 class="font-semibold mb-1">Movimientos</h2>${conTodo.map((x,i)=>html`${i===0&&prendasL.length>0&&html`<div class="text-xs font-semibold text-slate-500 mt-2">PRENDAS FIADAS · ${USD(totPr)}</div>`}${i===prendasL.length&&abonosL.length>0&&html`<div class="text-xs font-semibold text-emerald-700 mt-4 border-t-2 border-slate-200 pt-2">ABONOS · −${USD(totAb)}</div>`}${x.k==='d'?html`<div key=${x.id} class="flex justify-between gap-3 text-sm border-t border-slate-100 dark:border-slate-700 py-2.5 bg-emerald-50"><span><b>Devolvió · ${x.d.nombre}${x.d.cant>1?' x'+x.d.cant:''}</b><span class="block text-xs text-slate-500">${x.fecha} · ya descontado de la deuda</span></span><b class="text-emerald-700 whitespace-nowrap">−${USD(x.d.usd)}</b></div>`:html`<div key=${x.id} class="flex justify-between gap-3 text-sm border-t border-slate-100 dark:border-slate-700 py-2.5"><span><b>${x.k==='a'?'Abono · '+x.d.metodo:'Fiado · '+x.d.nombre+(origDe(s,x.d).cant>1?' x'+origDe(s,x.d).cant:'')}</b>${x.k==='c'&&devsDe(s,x.id).length>0&&html`<span class="ml-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold px-2 py-0.5">${x.d.cant>0?'Devolvió '+(origDe(s,x.d).cant-x.d.cant)+' de '+origDe(s,x.d).cant:'Devuelta'}</span>`}<span class="block text-xs text-slate-500">${x.fecha}${x.d.ref?' · ref. '+x.d.ref:''}${x.k==='a'&&x.d.estatus==='Por Confirmar'?' · por confirmar':''}</span>${x.k==='a'&&html`<span class="block">${!abonoFijo(x.d)&&html`<button class="text-xs underline py-1 pr-3" onClick=${()=>{setUlt(null);editA(x.d)}}>Editar</button>`}<${Del} ask=${cf} set=${setCf} id=${x.id} on=${()=>delA(x.d)}/></span>`}${x.k==='c'&&devsDe(s,x.id).map(d=>html`<span key=${d.id} class="block text-xs font-semibold text-emerald-700">↩ Devuelta el ${d.fecha} <button class="underline font-normal text-slate-500 py-1 pl-2" onClick=${()=>deshacerDev(d)}>Deshacer</button></span>`)}${x.k==='c'&&x.d.cant>0&&html`<span class="block"><button class="text-sm font-semibold text-indigo-700 underline py-1" onClick=${()=>setDvr(dvr&&dvr.id===x.id?null:{id:x.id,cant:'1'})}>↩ Devolver prenda</button></span>`}${x.k==='c'&&dvr&&dvr.id===x.id&&html`<span class="block mt-2 rounded-lg bg-slate-50 dark:bg-slate-900 p-3 space-y-2 whitespace-normal"><span class="block text-sm">¿Cuántas unidades devolvió?${x.d.cant>1?' (le quedan '+x.d.cant+')':''}</span><input type="number" min="1" max=${x.d.cant} step="1" class=${inp+' !w-24'} value=${dvr.cant} onChange=${e=>setDvr({...dvr,cant:e.target.value})}/><span class="block text-xs text-slate-600">Se descuentan <b>${USD((x.d.usd-ofDescDe(s,x.d))/x.d.cant*Math.floor(n2(dvr.cant)))}</b> de lo que debe y la prenda vuelve al inventario. Queda anotado en la cuenta.</span><${Msg} t=${err}/><span class="flex gap-2"><button class=${btn} onClick=${()=>devolver(x.d,n2(dvr.cant))}>Confirmar devolución</button><button class=${btn2} onClick=${()=>{setDvr(null);setErr('')}}>Cancelar</button></span></span>`}</span><span class="text-right whitespace-nowrap"><b class=${x.k==='a'?'text-emerald-700':x.d.usd>0?'text-rose-700':'text-slate-500'}>${x.k==='a'?'−':x.d.usd>0?'+':''}${USD(x.d.usd)}</b>${x.k==='c'&&devsDe(s,x.id).length>0&&html`<span class="block text-xs text-slate-400 line-through">${USD(origDe(s,x.d).usd)}</span>`}</span></div>`}`)}${H.length>0&&html`<div class="flex justify-between border-t-2 border-slate-300 mt-3 pt-3 font-bold"><span>${v<-0.0001?'Saldo a favor':'Debe ahora'}</span><span class=${v<-0.0001?'text-emerald-700':''}>${USD(Math.abs(v))}</span></div>`}${!H.length&&html`<p class="text-sm text-slate-500">Sin movimientos registrados.</p>`}</div>
     <button class="w-full text-sm underline text-slate-500 py-2" onClick=${()=>setMas(!mas)}>Más opciones de la cuenta</button>
     ${mas&&html`<div class=${card+' space-y-3'}><div class="flex items-end gap-2"><${F} l="Nuevo nombre de la clienta"><input class=${inp} value=${rn} placeholder=${n} onChange=${e=>setRn(e.target.value)}/><//><button class=${btn2} onClick=${()=>renombrar(n)}>Cambiar nombre</button></div><${Msg} t=${ncm}/><p class="text-xs text-slate-500">Si escribes el nombre de otra cuenta, las dos se unen.</p>
@@ -1090,6 +1101,7 @@ function merge3(B,L,R){
   if(!L||!R)return L||R;
   const J=JSON.stringify;
   B=B&&typeof B==='object'?JSON.parse(J(B)):{};if(B.productos)norm(B);
+  L=JSON.parse(J(L));R=JSON.parse(J(R));const mc=mapaCli(B,L,R);unirCli(B,mc);unirCli(L,mc);unirCli(R,mc);
   const o=JSON.parse(J(R));
   const mx=(x,y)=>{const m={...(x||{})};Object.keys(y||{}).forEach(k=>{m[k]=Math.max(m[k]||0,y[k])});return m};
   const del=mx(R.del,L.del),res=mx(R.res,L.res);o.del=del;o.res=res;
@@ -1496,6 +1508,7 @@ function Ayuda(){const T=[
 ['Fiar (vender a crédito)','En Vender elige la forma de pago «Crédito» y escribe el nombre de la clienta. Si ya existe, se usa su misma cuenta.'],
 ['Cobrar un abono','Cobrar → toca a la clienta → «Registrar abono» → elige cómo paga y cuánto. Al final sale un comprobante para enviarle por WhatsApp.'],
 ['Una clienta devolvió una prenda','Cobrar → toca a la clienta → busca la prenda en «Movimientos» → «Devolver prenda». La deuda baja y la prenda vuelve al inventario. Si ya había pagado de más, queda con saldo a favor.'],
+['Una clienta quedó en dos cuentas','Cobrar → toca la cuenta que quieres conservar → «Unir con otra cuenta» → elige la otra y confirma. Se suman los saldos y los movimientos. No se puede separar después.'],
 ['Me equivoqué en una venta','Historial → busca la venta → «Editar» o «Borrar». Al borrar, la prenda vuelve al inventario.'],
 ['Me equivoqué al cargar inventario','Inventario → Historial → busca la entrada → «Editar» o «Borrar».'],
 ['Anoté mal un gasto','Resumen → Gastos del negocio → «Editar» al lado del gasto.'],
